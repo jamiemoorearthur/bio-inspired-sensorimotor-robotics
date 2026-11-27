@@ -14,9 +14,11 @@ Hopf-to-ESN imitation demo, not a robot-trained adaptive policy.
 from __future__ import annotations
 
 import argparse
+import tkinter as tk
 import tempfile
 import time
 from pathlib import Path
+from tkinter import ttk
 
 import gymnasium as gym
 import mujoco.viewer
@@ -37,7 +39,9 @@ from src.simulations.benchmark_controller_surfaces import (
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 WEIGHTS_FILE = REPO_ROOT / "results" / "models" / "esn_hopf_best_weights.npz"
+TUNED_WEIGHTS_FILE = REPO_ROOT / "results" / "models" / "esn_hopf_slider_tuned_weights.npz"
 PHASE_OFFSETS = np.array([0.0, np.pi, np.pi, 0.0])  # FL, FR, HL, HR.
+LEG_NAMES = ("FL", "FR", "HL", "HR")
 
 
 class HopfDrivenESN:
@@ -56,6 +60,7 @@ class HopfDrivenESN:
             self.reservoir_weights = saved["reservoir_weights"].copy()
             self.readout_weights = saved["readout_weights"].copy()
             self.readout_intercept = saved["readout_intercept"].copy()
+            self.ridge_alpha = float(saved["ridge_alpha"])
         self.leak_rate = 0.3  # Must match LEAK_RATE used to train the model.
         expected = (64, 4)
         if self.input_weights.shape != expected:
@@ -64,6 +69,8 @@ class HopfDrivenESN:
                 f"found {self.input_weights.shape}. Regenerate Hopf weights."
             )
         self.reset()
+        self.original_readout_weights = self.readout_weights.copy()
+        self.original_readout_intercept = self.readout_intercept.copy()
 
     def reset(self) -> None:
         """Clear the reservoir and restart the four Hopf oscillators."""
@@ -102,6 +109,141 @@ class HopfDrivenESN:
             elapsed += dt
         return self.latest_action.copy()
 
+    def save(self, output_path: Path) -> None:
+        """Save the currently tuned readout with the original reservoir matrices."""
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+        np.savez_compressed(
+            output_path,
+            rho=self.rho,
+            input_weights=self.input_weights,
+            reservoir_weights=self.reservoir_weights,
+            readout_weights=self.readout_weights,
+            readout_intercept=self.readout_intercept,
+            ridge_alpha=self.ridge_alpha,
+        )
+
+
+class ReadoutSliderPanel:
+    """Small, low-refresh Tk panel for live ESN readout weight/bias edits."""
+
+    def __init__(self, policy: HopfDrivenESN):
+        """Create selectors and sliders that edit the active ESN readout arrays."""
+        self.policy = policy
+        self.is_open = True
+        self.root = tk.Tk()
+        self.root.title("Hopf ESN readout sliders — MuJoCo run")
+        self.root.geometry("480x330")
+        self.root.protocol("WM_DELETE_WINDOW", self.close)
+
+        tk.Label(
+            self.root,
+            text="Edits apply to the next MuJoCo control step.",
+            font=("Segoe UI", 10, "bold"),
+        ).pack(pady=(10, 4))
+        tk.Label(
+            self.root,
+            text="Choose one output leg and reservoir unit, then tune its readout weight and bias.",
+            wraplength=440,
+        ).pack(pady=(0, 10))
+
+        selector_row = tk.Frame(self.root)
+        selector_row.pack(fill="x", padx=18)
+        tk.Label(selector_row, text="Output leg").grid(row=0, column=0, sticky="w")
+        self.output_var = tk.StringVar(value=LEG_NAMES[0])
+        output_menu = ttk.Combobox(
+            selector_row, textvariable=self.output_var, values=LEG_NAMES,
+            state="readonly", width=8,
+        )
+        output_menu.grid(row=0, column=1, padx=(8, 24), sticky="w")
+        output_menu.bind("<<ComboboxSelected>>", self._selection_changed)
+        tk.Label(selector_row, text="Reservoir unit").grid(row=0, column=2, sticky="w")
+        self.unit_var = tk.IntVar(value=0)
+        self.unit_scale = tk.Scale(
+            selector_row, from_=0, to=policy.reservoir_weights.shape[0] - 1,
+            orient="horizontal", showvalue=True, resolution=1, length=130,
+            variable=self.unit_var, command=self._selection_changed,
+        )
+        self.unit_scale.grid(row=0, column=3, sticky="w")
+
+        self.weight_var = tk.DoubleVar(value=0.0)
+        tk.Label(self.root, text="Selected readout weight").pack(anchor="w", padx=18)
+        self.weight_scale = tk.Scale(
+            self.root, from_=-2.5, to=2.5, resolution=0.01,
+            orient="horizontal", length=430, variable=self.weight_var,
+            command=self._weight_changed,
+        )
+        self.weight_scale.pack(padx=18)
+
+        self.bias_var = tk.DoubleVar(value=0.0)
+        tk.Label(self.root, text="Selected output bias").pack(anchor="w", padx=18)
+        self.bias_scale = tk.Scale(
+            self.root, from_=-2.5, to=2.5, resolution=0.01,
+            orient="horizontal", length=430, variable=self.bias_var,
+            command=self._bias_changed,
+        )
+        self.bias_scale.pack(padx=18)
+
+        buttons = tk.Frame(self.root)
+        buttons.pack(pady=10)
+        tk.Button(buttons, text="Reset trained readout", command=self.reset).pack(
+            side="left", padx=6
+        )
+        tk.Button(buttons, text="Save tuned weights", command=self.save).pack(
+            side="left", padx=6
+        )
+        self.status = tk.StringVar(value="Using the saved trained weights.")
+        tk.Label(self.root, textvariable=self.status, wraplength=440).pack(pady=(0, 8))
+        self._refresh_controls()
+
+    def _indices(self) -> tuple[int, int]:
+        """Return the currently selected action output and reservoir unit."""
+        return LEG_NAMES.index(self.output_var.get()), int(self.unit_var.get())
+
+    def _refresh_controls(self) -> None:
+        """Display the current selected weight and bias without changing them."""
+        output, unit = self._indices()
+        self.weight_var.set(float(self.policy.readout_weights[output, unit]))
+        self.bias_var.set(float(self.policy.readout_intercept[output]))
+
+    def _selection_changed(self, _value=None) -> None:
+        """Switch the controls to the newly selected output/unit pair."""
+        self._refresh_controls()
+
+    def _weight_changed(self, value: str) -> None:
+        """Apply the slider's coefficient to the selected readout connection."""
+        output, unit = self._indices()
+        self.policy.readout_weights[output, unit] = float(value)
+        self.status.set(f"Changed {LEG_NAMES[output]} readout weight from reservoir unit {unit}.")
+
+    def _bias_changed(self, value: str) -> None:
+        """Apply the slider's offset to the selected action output."""
+        output, _unit = self._indices()
+        self.policy.readout_intercept[output] = float(value)
+        self.status.set(f"Changed {LEG_NAMES[output]} action bias.")
+
+    def reset(self) -> None:
+        """Restore all readout coefficients and biases from the trained file."""
+        self.policy.readout_weights[:] = self.policy.original_readout_weights
+        self.policy.readout_intercept[:] = self.policy.original_readout_intercept
+        self._refresh_controls()
+        self.status.set("Restored the trained readout weights and biases.")
+
+    def save(self) -> None:
+        """Save current edited values to a separate NPZ file."""
+        self.policy.save(TUNED_WEIGHTS_FILE)
+        self.status.set(f"Saved tuned weights to {TUNED_WEIGHTS_FILE.name}.")
+
+    def update(self) -> None:
+        """Process pending slider/window events without running an animation loop."""
+        if self.is_open:
+            self.root.update_idletasks()
+            self.root.update()
+
+    def close(self) -> None:
+        """Close the control panel and signal the simulation loop to stop."""
+        self.is_open = False
+        self.root.destroy()
+
 
 def robot_action(env_name: str, oscillator_output: np.ndarray, action_space) -> np.ndarray:
     """Map the four learned Hopf predictions to the selected robot's actuators."""
@@ -128,6 +270,7 @@ def main(argv: list[str] | None = None) -> None:
         parser.error("--steps must be zero or greater.")
 
     policy = HopfDrivenESN(args.weights)
+    controls = ReadoutSliderPanel(policy)
     with tempfile.TemporaryDirectory(prefix="hopf_esn_viewer_") as temp:
         xml_path = write_surface_xml(args.env, args.surface, Path(temp))
         env = gym.make(args.env, **({"xml_file": str(xml_path)} if xml_path else {}))
@@ -144,12 +287,18 @@ def main(argv: list[str] | None = None) -> None:
             print(f"Control interval: {control_dt:.3f} s; trained reservoir rho: {policy.rho:.2f}")
             print("Live view uses Hopf oscillator states -> trained ESN -> robot actuators.")
             print("Robot sensor observations are not inputs to this trained model.")
+            print("Use the small ESN slider window to edit a readout weight or output bias live.")
 
             total_reward = 0.0
             episode_steps = 0
             total_steps = 0
             next_tick = time.perf_counter()
-            while viewer.is_running() and (args.steps == 0 or total_steps < args.steps):
+            while (
+                viewer.is_running()
+                and controls.is_open
+                and (args.steps == 0 or total_steps < args.steps)
+            ):
+                controls.update()
                 oscillator_action = policy.advance(control_dt)
                 action = robot_action(args.env, oscillator_action, env.action_space)
                 _obs, reward, terminated, truncated, _info = env.step(action)
@@ -185,6 +334,8 @@ def main(argv: list[str] | None = None) -> None:
             if viewer is not None:
                 viewer.close()
             env.close()
+            if controls.is_open:
+                controls.close()
 
 
 if __name__ == "__main__":
