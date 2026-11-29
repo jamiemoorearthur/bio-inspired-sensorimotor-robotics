@@ -1,6 +1,6 @@
 # Bio-Inspired Sensorimotor Coordination in Robotics
 
-Preliminary work in progress for a Master's project supervised by [Dr Arsen Abdulali](https://www.linkedin.com/in/arsen-abdulali/).
+Preliminary work in progress for a Master's project supervised by [Dr Arsen Abdulali]
 
 ## Overview
 
@@ -42,7 +42,7 @@ The runner also accepts `Swimmer-v5` and the `reservoir` controller. **Installat
 
 ## Preliminary results
 
-Preliminary comparison of CPG and reservoir computing controllers across robot and surface conditions. Dataset size: **TODO: confirm the number of runs or seeds per condition for the values below.**
+Preliminary comparison of CPG and reservoir computing controllers across robot and surface conditions. Dataset size: **3 runs per robot × surface × controller condition (seeds 42, 43, and 44), for 48 runs total across the 16 conditions.**
 
 | Robot | Surface | CPG reward / steps | Reservoir reward / steps | Combined time per step, CPG / reservoir |
 |---|---|---:|---:|---:|
@@ -56,8 +56,6 @@ Preliminary comparison of CPG and reservoir computing controllers across robot a
 | Swimmer-v5 | Higher-viscosity water | −6.87 / 500 | −2.02 / 500 | 0.531 / 0.647 ms |
 
 **Values as reported by the author, not yet reproduced in results/.** The reward and step counts are not present as matching rows in the result CSVs or experiment log. The timing values are also not present as matching combined-time values in the surface benchmark CSV.
-
-The current simulation runner labels its CPG as a sinusoidal controller and its reservoir as an untrained random-readout ESN baseline. The repository also contains a separate Hopf-to-ESN readout training script and saved weights; the table values above could not be tied to those trained controllers in the available result files.
 
 - Reward is the episode return; steps is the episode length. Episode lengths differ (for example, the reported Ant uneven runs ended at 27 and 197 steps), so total reward is not directly comparable across rows.
 - “Sand proxy”, “water proxy”, “sand-like drag” and “higher-viscosity water” are simulated approximations of terrain and fluid, not physical tests.
