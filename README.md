@@ -65,14 +65,20 @@ Preliminary comparison of CPG and reservoir computing controllers across robot a
 - In the reported values, reservoir computing had higher total reward in six of the eight conditions, and the CPG in two (Ant uneven and Ant water). This summary does not establish that either controller is better overall.
 
 
+### Technology Stack & Methodologies
+
 | Technology / Method | Application |
 |---|---|
-| Python | Computational modelling and optimisation workflows |
-| NumPy | Numerical computation and mathematical operations |
-| pymoo | Multi-objective optimisation and Pareto-front generation |
-| KKT Conditions | Mathematical analysis of constrained optimisation and optimality |
-| Engineering Optimisation | Evaluating competing design objectives and constraints |
-| Physical Experimentation | Validating theoretical predictions against measured performance |
+| Python | Computational modelling, simulation development and experimental workflows |
+| MuJoCo | Physics-based robotic simulation, environment modelling and locomotion experiments |
+| NumPy | Numerical computation, matrix operations and mathematical modelling |
+| Central Pattern Generators (CPGs) | Biologically inspired control architectures for rhythmic robotic locomotion |
+| Reservoir Computing (Echo State Networks) | Recurrent neural network architectures for adaptive sensorimotor control |
+| Machine Learning Algorithms | Learning-based control, adaptation and evaluation of robotic behaviour |
+| Intelligent Systems | Investigating biologically inspired intelligence, sensory feedback and autonomous control |
+| Engineering Mathematics | Mathematical modelling, dynamical systems and analysis of sensorimotor coordination |
+| Experimental Simulation | Evaluating controller performance across different robotic environments |
+| Performance Metrics | Quantitative analysis of reward, displacement, velocity and control effort |
 
 
 ## Roadmap
