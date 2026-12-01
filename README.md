@@ -64,6 +64,17 @@ Preliminary comparison of CPG and reservoir computing controllers across robot a
 - The Ant Even and Ant Sand proxy rows have identical reported reward and step counts for both controllers. Source inspection confirms that the Ant sand proxy changes the model floor friction to `0.25 0.05 0.01`; it is not the stock even model. Why the reported outcomes are identical remains **under investigation**.
 - In the reported values, reservoir computing had higher total reward in six of the eight conditions, and the CPG in two (Ant uneven and Ant water). This summary does not establish that either controller is better overall.
 
+
+| Technology / Method | Application |
+|---|---|
+| Python | Computational modelling and optimisation workflows |
+| NumPy | Numerical computation and mathematical operations |
+| pymoo | Multi-objective optimisation and Pareto-front generation |
+| KKT Conditions | Mathematical analysis of constrained optimisation and optimality |
+| Engineering Optimisation | Evaluating competing design objectives and constraints |
+| Physical Experimentation | Validating theoretical predictions against measured performance |
+
+
 ## Roadmap
 
 - **Planned:** complete full testing by the end of December 2026.
