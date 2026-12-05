@@ -84,8 +84,7 @@ Preliminary comparison of CPG and reservoir computing controllers across robot a
 ## Roadmap
 
 - **Planned:** complete full testing by the end of December 2026.
-- **Planned:** pursue hardware implementation with an undergraduate student from March to September 2027.
-**Planned:* udpate this repo Next year May with images and research aspect look for a professional github repo
+- **Planned:** pursue hardware implementation with an undergraduate student from March to September 2027
 ## Licence and acknowledgements
 
 See [`LICENSE`](LICENSE) for the project licence. The work is supervised by [Dr Arsen Abdulali](https://www.linkedin.com/in/arsen-abdulali/).
