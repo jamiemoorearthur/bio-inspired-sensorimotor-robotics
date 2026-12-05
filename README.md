@@ -40,31 +40,6 @@ python -m src.simulations.run_controller --env Ant-v5 --controller cpg --steps 5
 
 The runner also accepts `Swimmer-v5` and the `reservoir` controller. **Installation: TODO** — no requirements or packaging file is present, so the dependencies and installation steps cannot be specified here reliably.
 
-## Preliminary results
-
-Preliminary comparison of CPG and reservoir computing controllers across robot and surface conditions. Dataset size: **3 runs per robot × surface × controller condition (seeds 42, 43, and 44), for 48 runs total across the 16 conditions.**
-
-| Robot | Surface | CPG reward / steps | Reservoir reward / steps | Combined time per step, CPG / reservoir |
-|---|---|---:|---:|---:|
-| Ant-v5 | Even | 26.19 / 125 | 35.60 / 191 | 1.815 / 1.799 ms |
-| Ant-v5 | Uneven | 16.54 / 27 | 8.14 / 197 | 1.848 / 2.115 ms |
-| Ant-v5 | Sand proxy | 26.19 / 125 | 35.60 / 191 | 1.762 / 1.938 ms |
-| Ant-v5 | Water proxy | 227.70 / 500 | 60.49 / 422 | 2.076 / 2.239 ms |
-| Swimmer-v5 | Even | −7.11 / 500 | −3.84 / 500 | 0.587 / 0.922 ms |
-| Swimmer-v5 | Uneven obstacle course | −13.19 / 500 | −10.54 / 500 | 0.858 / 1.070 ms |
-| Swimmer-v5 | Sand-like drag | −7.10 / 500 | −1.79 / 500 | 0.391 / 0.576 ms |
-| Swimmer-v5 | Higher-viscosity water | −6.87 / 500 | −2.02 / 500 | 0.531 / 0.647 ms |
-
-**Values as reported by the author, not yet reproduced in results/.** The reward and step counts are not present as matching rows in the result CSVs or experiment log. The timing values are also not present as matching combined-time values in the surface benchmark CSV.
-
-- Reward is the episode return; steps is the episode length. Episode lengths differ (for example, the reported Ant uneven runs ended at 27 and 197 steps), so total reward is not directly comparable across rows.
-- “Sand proxy”, “water proxy”, “sand-like drag” and “higher-viscosity water” are simulated approximations of terrain and fluid, not physical tests.
-- All reported Swimmer runs reached 500 steps.
-- Combined time per step is the reported compute time per simulation step, in milliseconds.
-- The Ant Even and Ant Sand proxy rows have identical reported reward and step counts for both controllers. Source inspection confirms that the Ant sand proxy changes the model floor friction to `0.25 0.05 0.01`; it is not the stock even model. Why the reported outcomes are identical remains **under investigation**.
-- In the reported values, reservoir computing had higher total reward in six of the eight conditions, and the CPG in two (Ant uneven and Ant water). This summary does not establish that either controller is better overall.
-
-
 ### Technology Stack & Methodologies
 
 | Technology / Method | Application |
