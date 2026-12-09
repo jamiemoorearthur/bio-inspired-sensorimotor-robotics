@@ -192,9 +192,17 @@ The project is organised around three linked milestones, working towards the **I
 
 The roadmap is a target plan. The current repository state documents the implemented baseline simulation pipeline and the separate Hopf-sequence ESN readout-training workflow; trained ESN integration and demonstrated adaptive MuJoCo performance remain development and evaluation tasks.
 
-## Research Context
+## About the Research
 
-The project brings together computational modelling, biologically inspired robotics, recurrent neural networks and experimental analysis. It is supervised by [Dr Arsen Abdulali](https://www.linkedin.com/in/arsen-abdulali/).
+This research investigates how biologically inspired control architectures can support **sensorimotor coordination and adaptive robotic locomotion**. It focuses on the integration of Central Pattern Generators (CPGs) and Echo State Networks (ESNs) within a closed-loop control framework, using physics-based MuJoCo simulations.
+
+The central research aspect is to examine how an ESN can process the robot's existing sensory observations over time and use its recurrent dynamics to inform actuator control. Rather than introducing an additional manually defined input channel, the approach reuses the observation vector already provided by the simulation environment. This enables investigation of how sensory feedback, temporal state and learned control outputs may contribute to coordinated and adaptive locomotion.
+
+The research combines computational neuroscience concepts, dynamical systems, reservoir computing, robotics and engineering mathematics. The CPG provides a biologically inspired rhythmic-control baseline, while the ESN offers a recurrent learning architecture for processing time-dependent sensory information. Their performance is evaluated through controlled simulation experiments, with attention to locomotion behaviour, stability, displacement, velocity, reward and control effort.
+
+The wider objective is to contribute to the understanding and engineering of bio-inspired sensorimotor systems, and to assess the potential of recurrent neural architectures for adaptive robotic control.
+
+**Research supervisor:** [Dr Arsen Abdulali](https://www.linkedin.com/in/arsen-abdulali/).
 
 ## Licence
 
