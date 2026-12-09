@@ -158,15 +158,39 @@ python -m src.simulations.run_experiments --episodes 1 --steps 500 --seeds 42 43
 | Engineering mathematics | Dynamical systems, oscillator coupling and numerical integration |
 | Experimental evaluation | Multi-seed comparison using reward, displacement, velocity and control effort |
 
-## Next Research Steps
+## Research Roadmap and Key Milestones
 
-1. Integrate the trained ESN readout into the MuJoCo reservoir controller, ensuring the readout dimensions and observation/action mappings match each robot environment.
-2. Preserve the existing environment observation vector as the ESN input; do not add an independent sensor channel for the feedback experiment.
-3. Expose and inspect the ESN's recurrent state and actuator outputs during live simulation to understand how sensory observations influence control.
-4. Test whether the controller responds to changing robot observations and disturbances through the closed-loop interaction.
-5. Compare the trained ESN against the CPG baseline and the untrained reservoir baseline across repeated seeds.
-6. Evaluate reward, displacement, velocity, control effort, stability and repeatability; distinguish genuine adaptation from simply responding to instantaneous observations.
-7. Consolidate the results, limitations and implications for biologically inspired sensorimotor coordination.
+The project is organised around three linked milestones, working towards the **IROS 2027 conference paper submission deadline in March 2027**.
+
+| Deadline | Milestone | Main activities and deliverables |
+|---|---|---|
+| **By 31 December 2026** | **Design engineering and custom framework** | Finalise the system architecture and custom experimental framework for closed-loop sensorimotor control; define the ESN observation-to-action pathway using the existing MuJoCo observation vector; complete the controller integration design, configuration structure, simulation workflow, logging and performance-measurement pipeline. Establish a reproducible framework for testing the robot without adding a separate input channel. |
+| **January 2027** | **State-of-the-art review and conference paper write-up** | Develop the state-of-the-art (SOTA) review covering CPG-based locomotion, reservoir computing / ESNs, sensory feedback and adaptive sensorimotor coordination. Write the conference-paper draft for IROS 2027, including the research problem, motivation, related work, methodology, custom framework and experimental design. Incorporate available simulation results and clearly identify any remaining experiments. |
+| **March 2027** | **IROS 2027 paper submission** | Complete the experimental evaluation, consolidate quantitative and qualitative results, refine the discussion and limitations, finalise figures and references, and submit the conference paper by the March 2027 deadline. |
+
+### Work packages towards the milestones
+
+1. **Custom framework and design engineering — December 2026**
+   - Finalise the closed-loop architecture connecting MuJoCo observations, ESN recurrent state, readout and actuator commands.
+   - Integrate the trained ESN readout into the MuJoCo reservoir controller, ensuring observation and action dimensions match each robot environment.
+   - Retain the existing environment observation vector as the feedback input; do not introduce an additional independent sensor channel.
+   - Establish reproducible configurations, simulation execution, logging, video capture and CSV performance reporting.
+   - Verify the framework through controlled simulation tests and document its design decisions.
+
+2. **State of the art and paper development — January 2027**
+   - Review biological motor control, CPG architectures, reservoir computing, ESN temporal dynamics and closed-loop sensory feedback.
+   - Position the research gap and contribution in relation to existing bio-inspired locomotion and adaptive control literature.
+   - Draft the IROS 2027 conference paper: abstract, introduction, related work, problem formulation, system architecture, methodology and experimental protocol.
+   - Integrate the results available at that stage, while distinguishing completed findings from planned or ongoing experiments.
+
+3. **Experimental completion and submission — February to March 2027**
+   - Run repeated-seed comparisons between CPG, untrained reservoir baseline and trained ESN feedback controller.
+   - Test response to changes in the robot's observed state and suitable perturbations, assessing whether closed-loop feedback supports adaptive behaviour.
+   - Analyse reward, displacement, velocity, control effort, stability and repeatability.
+   - Finalise plots, tables, results, discussion, limitations and references.
+   - Complete internal review and submit by the IROS 2027 March 2027 paper deadline.
+
+The roadmap is a target plan. The current repository state documents the implemented baseline simulation pipeline and the separate Hopf-sequence ESN readout-training workflow; trained ESN integration and demonstrated adaptive MuJoCo performance remain development and evaluation tasks.
 
 ## Research Context
 
