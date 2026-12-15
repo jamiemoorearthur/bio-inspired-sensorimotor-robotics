@@ -1,44 +1,60 @@
-# Leaky rate and memory videos
+# Robot video demonstrations
 
-Videos are grouped by robot. The links below point to the MP4 files currently
-present in this folder.
+Run the automatic demo from the repository root:
 
-## Ant
+```powershell
+python "src/Leaky rate and Memory testing/experiments.py"
+```
 
-- [CPG controller, seed 42](ant/ant_cpg_seed42.mp4)
-- [Reservoir/ESN controller, seed 42](ant/ant_reservoir_seed42.mp4)
+It trains one ESN per robot, then records four environment clips for Ant, four
+for Swimmer, and one Ant clip that cycles through all four environments. No
+keypad input is required. The MuJoCo viewer opens during each recording. Each
+run writes a new timestamped folder here, split into `ant/` and `swimmer/`.
 
-Ant conditions defined in `src/Leaky rate and Memory testing/config.py` are:
+## Environments
 
-- **Flat:** the stock level floor.
-- **Slope:** the floor is rotated by the configured slope level (`0.15`).
-- **Rough:** floor friction is multiplied by `1.3` (roughness level `0.3`).
-- **Keypad 4:** repeats the flat baseline.
+- **Even:** stock flat floor; calm water for Swimmer.
+- **Uneven:** Ant crosses physical raised tiles. Swimmer gets a reversing
+  current and a visibly uneven bottom; the stock Swimmer model does not collide
+  with that bottom.
+- **Water:** Ant uses MuJoCo fluid drag. Swimmer uses increased fluid viscosity.
+- **Sand:** Ant uses a sandy-colored, higher-friction floor. Swimmer uses a
+  sandy bottom appearance and high-drag water as a sand-resistance proxy.
 
-## Swimmer
+The Swimmer sand condition represents resistance in the water above a sandy
+bottom, not a Swimmer moving over dry sand. These demo conditions are defined
+in `src/Leaky rate and Memory testing/config.py` and built by `envs.py`.
 
-- [CPG controller, seed 42](swimmer/swimmer_cpg_seed42.mp4)
-- [Reservoir/ESN controller, seed 42](swimmer/swimmer_reservoir_seed42.mp4)
+The experiment runner changes scenes on a fixed schedule. Controller inputs
+remain robot observations; environment names are used only to build the scene
+and label the output manifest. The ESN keeps its reservoir state while the
+Ant switching clip changes scenes.
 
-Swimmer conditions defined in `src/Leaky rate and Memory testing/config.py`
-change the fluid viscosity multiplier:
+## Automatic batch recorded 2026-12-15
 
-- **Low:** `1.0` times the stock viscosity.
-- **Medium:** `1.5` times the stock viscosity.
-- **High:** `2.0` times the stock viscosity.
-- **Keypad 4:** repeats the low-viscosity baseline.
+The completed batch is in `automatic_batch_20261215T155024Z/`:
 
-The intended comparison is rhythmic actions from the CPG oscillator policy
-against actions from the observation-driven ESN reservoir. Terrain and
-viscosity settings describe the simulated environment; they are not controller
-inputs. The existing filenames do not identify the condition or the ESN leak
-and memory settings used for each recording.
+### Ant
 
-## Availability
+- [Even](automatic_batch_20261215T155024Z/ant/ant_even_esn_seed42.mp4)
+- [Uneven](automatic_batch_20261215T155024Z/ant/ant_uneven_esn_seed42.mp4)
+- [Water](automatic_batch_20261215T155024Z/ant/ant_water_esn_seed42.mp4)
+- [Sand](automatic_batch_20261215T155024Z/ant/ant_sand_esn_seed42.mp4)
+- [Automatic environment cycle](automatic_batch_20261215T155024Z/ant/ant_esn_auto_switch_seed42.mp4)
 
-There are four MP4 files in the video folder at the time this index was
-written. The existing filenames identify robot, controller, and seed, but no
-per-video condition manifest was found, so these clips cannot be assigned to
-the slope, rough, medium, or high conditions from their filenames alone.
-Condition-specific recordings and the Ant ESN environment-switching clip
-should be added here when those MP4s exist.
+### Swimmer
+
+- [Even](automatic_batch_20261215T155024Z/swimmer/swimmer_even_esn_seed42.mp4)
+- [Uneven current](automatic_batch_20261215T155024Z/swimmer/swimmer_uneven_esn_seed42.mp4)
+- [Water](automatic_batch_20261215T155024Z/swimmer/swimmer_water_esn_seed42.mp4)
+- [Sand resistance proxy](automatic_batch_20261215T155024Z/swimmer/swimmer_sand_esn_seed42.mp4)
+
+## Existing baseline clips
+
+These four earlier seed-42 clips are retained. Their filenames do not identify
+which environment or leak/memory setting was recorded.
+
+- [Ant CPG](ant/ant_cpg_seed42.mp4)
+- [Ant reservoir/ESN](ant/ant_reservoir_seed42.mp4)
+- [Swimmer CPG](swimmer/swimmer_cpg_seed42.mp4)
+- [Swimmer reservoir/ESN](swimmer/swimmer_reservoir_seed42.mp4)
