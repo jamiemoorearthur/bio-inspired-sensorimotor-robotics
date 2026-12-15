@@ -25,3 +25,38 @@ across the tested leak/memory grid at the reported precision. These are
 descriptive results from a small search budget, not evidence of statistical
 significance. The rough condition is implemented as increased contact friction,
 not a geometrically uneven floor.
+
+## Automatic video demo
+
+From the repository root, run `python "src/Leaky rate and Memory testing/experiments.py"`.
+It trains one ESN per robot, then records four conditions per robot plus an
+Ant environment-switching clip. Demo training uses the same 12 candidate
+episodes per robot as the configured benchmark budget. Its objective includes
+forward displacement and an activity bonus to discourage a stationary,
+zero-action policy. The policy still receives only the robot observation.
+Training JSON records measured displacement and action effort; the selected
+direction can vary. No keypad input is needed. The MuJoCo viewer opens during
+recording. Videos are grouped by robot in a new timestamped directory under
+`results/videos/`.
+
+At the end of a run, `experiments.py` prints the selected ESN configuration
+for each robot and writes `training_summary.png` and `training_summary.json`
+beside the videos. The printed value is the best shaped demo objective score,
+not accuracy. It combines robot reward, displacement, and action activity;
+Ant and Swimmer scores are not directly comparable. The reported leak and
+memory rates are the fixed demo settings, not the result of a sweep. Pillow is
+used to render the PNG chart (`pillow==11.3.0`).
+
+The sequence is configured in `config.py` as even, uneven, water, and sand.
+For Ant, uneven uses physical floor tiles, water enables MuJoCo fluid drag,
+and sand changes floor friction and color. For Swimmer, uneven adds a
+reversing water current over a visually uneven bottom; its stock model does not
+collide with the bottom. The water condition raises fluid viscosity. The sand
+condition uses a sandy bottom appearance and high-drag water, since Swimmer is
+an aquatic model. These are demo conditions, not interchangeable physical
+terrain models.
+
+The runner changes scenes on a fixed schedule. Each policy receives only the
+robot observation and returns motor actions. The runner does not pass terrain
+or viscosity labels to either controller. The extra Ant ESN clip automatically
+cycles through all four scenes while retaining the reservoir state.
