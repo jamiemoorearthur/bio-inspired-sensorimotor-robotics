@@ -17,7 +17,7 @@ The current development focus is moving beyond open-loop rhythmic action generat
 | MuJoCo simulation environments | Implemented | Ant-v5 and Swimmer-v5 environments are supported through Gymnasium. |
 | CPG baseline controller | Implemented | A Hopf-oscillator CPG controller provides the biologically inspired rhythmic-control baseline. |
 | ESN / reservoir controller | Initial implementation | The reservoir controller receives the environment observation vector, updates its recurrent reservoir state, and generates actuator commands. Its current MuJoCo baseline uses a seeded random readout, not a trained task-specific policy. |
-| Closed-loop sensory feedback | Control loop implemented; adaptive performance under evaluation | At each simulation step, the latest robot observation is passed to the controller, its action is applied to MuJoCo, and the next observation is returned. This reuses the existing observation input rather than adding another sensor channel. |
+| Closed-loop sensory feedback | Control loop implemented; adaptive performance under evaluation | At each simulation step, the latest robot observation is passed to the controller, its action is applied to MuJoCo, and the next observation is returned. This reuses the existing observation input rather than adding another sensor channel.
 | ESN readout training | Separate training workflow implemented | An ESN readout is trained using generated Hopf-oscillator sequences and Ridge regression, with a spectral-radius sweep. This demonstrates readout training but is not yet a MuJoCo-trained sensory-feedback policy. |
 | Real-time simulation and visual feedback | Supported | The simulation runner supports live MuJoCo rendering, and recorded Ant and Swimmer rollouts are stored in the results directory. |
 | Experimental evaluation | Initial runs and metrics available | Episode-level CSV results are recorded for CPG and reservoir baselines across Ant and Swimmer, including reward, displacement, velocity, episode length, and control effort. |
@@ -151,6 +151,7 @@ python -m src.simulations.run_experiments --episodes 1 --steps 500 --seeds 42 43
 | Gymnasium | Standardised environment, observation and action interfaces |
 | NumPy | Numerical computation and recurrent-state updates |
 | SciPy | Numerical optimisation and dynamical-systems tooling |
+| Machine Learning: Central Pattern Generator (CPG) optimisation and fine-tuning for terrain-adaptive locomotion|
 | Scikit-learn Ridge Regression | Training the ESN output readout |
 | Central Pattern Generators (Hopf oscillators) | Biologically inspired rhythmic locomotion control |
 | Reservoir Computing / Echo State Networks | Recurrent temporal processing of sensory observations |
