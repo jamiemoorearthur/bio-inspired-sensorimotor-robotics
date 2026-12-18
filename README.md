@@ -151,7 +151,7 @@ python -m src.simulations.run_experiments --episodes 1 --steps 500 --seeds 42 43
 | Gymnasium | Standardised environment, observation and action interfaces |
 | NumPy | Numerical computation and recurrent-state updates |
 | SciPy | Numerical optimisation and dynamical-systems tooling |
-| Machine Learning: Central Pattern Generator (CPG) optimisation and fine-tuning for terrain-adaptive locomotion|
+| Machine Learning| Central Pattern Generator (CPG) optimisation and fine-tuning for terrain-adaptive locomotion|
 | Scikit-learn Ridge Regression | Training the ESN output readout |
 | Central Pattern Generators (Hopf oscillators) | Biologically inspired rhythmic locomotion control |
 | Reservoir Computing / Echo State Networks | Recurrent temporal processing of sensory observations |
