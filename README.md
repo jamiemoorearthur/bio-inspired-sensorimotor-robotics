@@ -1,117 +1,77 @@
-# Bio-Inspired Sensorimotor Coordination: Closed-Loop ESN Control for Adaptive Robotic Locomotion
+# Bio-Inspired Sensorimotor Robotics
 
-A computational robotics research project investigating biologically inspired locomotion and sensorimotor coordination through Central Pattern Generators (CPGs) and Echo State Networks (ESNs), using physics-based MuJoCo simulations.
+MSc simulation project comparing central pattern generator (CPG) and echo state network (ESN) controllers for locomotion in Gymnasium MuJoCo's Ant-v5 and Swimmer-v5 environments. The repository contains multiple research prototypes; each runnable entry point is described below.
 
-## Research Overview
+## Repository layout
 
-This project investigates how biologically inspired control architectures can support coordinated and adaptive robotic locomotion. It compares a Hopf-oscillator Central Pattern Generator (CPG) with reservoir computing, specifically an Echo State Network (ESN), across the Gymnasium MuJoCo `Ant-v5` and `Swimmer-v5` environments.
+- `src/controllers/` — shared CPG and reservoir controllers.
+- `src/models/` — ESN-Hopf and interactive CPG model code.
+- `src/simulations/` — single-episode runner, batch experiments, and surface benchmark.
+- `src/configs/` — YAML controller configurations.
+- `src/enviroments/` — legacy environment demonstrations (directory name retained as it exists in the project).
+- `src/leak_rate_memory/` — leak/memory experiment code and its run notes.
+- `src/tests/` — controller and environment checks.
+- `scripts/` — standalone CPG tuning script.
+- `notebooks/` — step-by-step CPG tuning notebook.
+- `results/csv/`, `results/logs/`, `results/models/`, `results/videos/` — experiment tables, generated run logs, saved weights, and recordings.
+- `src/docs/` — research notes, methodology, experimental design, and architecture documentation.
 
-The current development focus is moving beyond open-loop rhythmic action generation towards **closed-loop sensorimotor control**: the simulated robot's existing environment observations are fed into the ESN at each control step, allowing the controller to respond to the robot's changing state. The intended design does not introduce an additional observation channel or manually supplied sensor input; it uses the observation vector already provided by the MuJoCo/Gymnasium environment.
+## Setup
 
-## Current Research Progress
-
-**Current stage:** ESN controller development and closed-loop sensory-feedback evaluation.
-
-| Workstream | Progress | Current position |
-|---|---|---|
-| MuJoCo simulation environments | Implemented | Ant-v5 and Swimmer-v5 environments are supported through Gymnasium. |
-| CPG baseline controller | Implemented | A Hopf-oscillator CPG controller provides the biologically inspired rhythmic-control baseline. |
-| ESN / reservoir controller | Initial implementation | The reservoir controller receives the environment observation vector, updates its recurrent reservoir state, and generates actuator commands. Its current MuJoCo baseline uses a seeded random readout, not a trained task-specific policy. |
-| Closed-loop sensory feedback | Control loop implemented; adaptive performance under evaluation | At each simulation step, the latest robot observation is passed to the controller, its action is applied to MuJoCo, and the next observation is returned. This reuses the existing observation input rather than adding another sensor channel.
-| ESN readout training | Separate training workflow implemented | An ESN readout is trained using generated Hopf-oscillator sequences and Ridge regression, with a spectral-radius sweep. This demonstrates readout training but is not yet a MuJoCo-trained sensory-feedback policy. |
-| Real-time simulation and visual feedback | Supported | The simulation runner supports live MuJoCo rendering, and recorded Ant and Swimmer rollouts are stored in the results directory. |
-| Experimental evaluation | Initial runs and metrics available | Episode-level CSV results are recorded for CPG and reservoir baselines across Ant and Swimmer, including reward, displacement, velocity, episode length, and control effort. |
-| Adaptive autonomous locomotion | In development | The next step is to connect a trained ESN readout to the live observation-action loop and test whether the robot can respond to changes in its own observed state without adding an extra input channel. |
-
-### Closed-loop sensorimotor feedback
-
-The intended control loop is:
-
-```text
-MuJoCo robot state
-       |
-       v
-Environment observation (existing observation vector)
-       |
-       v
-ESN input layer
-       |
-       v
-Recurrent reservoir state / temporal memory
-       |
-       v
-Trained readout
-       |
-       v
-Actuator commands
-       |
-       v
-MuJoCo physics update
-       |
-       +------> next observation ------> repeat
-```
-
-This is a closed-loop architecture: the robot's state is observed after each physics step, and the next control action is conditioned on that updated observation and the ESN's recurrent state. No separate manually added sensor input is required for this feedback pathway.
-
-**Important distinction in the current implementation:** the MuJoCo `ReservoirController` already consumes the environment's observation at every control step, but its default readout is currently randomly initialised. The separate ESN training script learns a readout from synthetic Hopf-oscillator trajectories; those saved weights are not yet evidence of a trained, adaptive MuJoCo policy. The project is therefore evaluating the closed-loop pipeline and developing the trained ESN integration needed to demonstrate autonomous adaptation.
-
-## Experimental Setup and Evaluation
-
-The repository currently supports four baseline experiment conditions:
-
-| Experiment | Robot environment | Controller |
-|---|---|---|
-| EXP-01 | Ant-v5 | CPG |
-| EXP-02 | Ant-v5 | Reservoir / ESN |
-| EXP-03 | Swimmer-v5 | CPG |
-| EXP-04 | Swimmer-v5 | Reservoir / ESN |
-
-Experiments can be repeated with different random seeds. The runner can display the MuJoCo simulation in a live window or record an episode as an MP4.
-
-The experiment pipeline records:
-
-- **Reward:** cumulative environment reward over an episode.
-- **Displacement:** change in the robot's forward position.
-- **Velocity:** mean forward velocity sampled during the episode.
-- **Episode length:** number of simulation control steps completed.
-- **Control effort:** cumulative squared actuator command magnitude.
-
-Results are stored in `results/csv/`, experiment logs in `results/logs/`, and simulation recordings in `results/videos/`.
-
-### Current evaluation status
-
-Initial CPG and ESN/reservoir baseline runs have been exported for both robot environments. The existing reservoir CSVs are explicitly labelled **untrained/random ESN baseline**. These runs establish an initial comparison and help identify the limitations to address before evaluating a trained feedback controller.
-
-The ESN training workflow also performs a spectral-radius (`rho`) sweep on generated Hopf-oscillator data and saves the selected readout weights. This is a controller-learning experiment on generated oscillator trajectories, not yet a direct evaluation of autonomous adaptation in the MuJoCo environments.
-
-## Repository Structure
-
-- `src/controllers/`: shared controller interface, CPG controller and reservoir controller.
-- `src/models/`: Hopf CPG tools, ESN training, spectral-radius tuning and visualisation.
-- `src/simulations/`: single-controller runner and multi-condition experiment runner.
-- `src/configs/`: robot and controller configuration files.
-- `src/enviroments/`: Ant and Swimmer environment test scripts (directory spelling retained as in the repository).
-- `src/tests/`: controller, model and environment tests.
-- `src/docs/`: research notes, experimental design, methodology and controller architecture.
-- `results/csv/`: episode-level controller performance data and benchmark results.
-- `results/models/`: saved ESN–Hopf readout and model weights.
-- `results/videos/`: recorded Ant and Swimmer simulation rollouts.
-- `results/esn_hopf_rho_sweep.csv`: held-out MSE results from the ESN spectral-radius sweep.
-
-## Getting Started
-
-Install the dependencies:
+Use Python 3.10 or newer. Create and activate a virtual environment, then install the pinned dependencies:
 
 ```bash
-pip install -r requirements.txt
+python -m venv .venv
+# Windows PowerShell:
+.venv\Scripts\Activate.ps1
+# macOS/Linux:
+source .venv/bin/activate
+python -m pip install -r requirements.txt
 ```
 
-Run a single CPG simulation:
+## Running
+
+Run one controller episode from the repository root:
 
 ```bash
 python -m src.simulations.run_controller --env Ant-v5 --controller cpg --steps 500 --seed 42
 ```
 
+Supported environment names are `Ant-v5` and `Swimmer-v5`; controllers are `cpg` and `reservoir`.
+
+Run the four-condition comparison batch:
+
+```bash
+python -m src.simulations.run_experiments --episodes 1 --steps 500 --seeds 42
+```
+
+Run the standalone Hopf CPG parameter sweep:
+
+```bash
+python scripts/cpg_tuning.py
+```
+
+Open `notebooks/cpg_tuning_walkthrough.ipynb` from the repository root for its commented walkthrough. It loads the same tuning script rather than copying its implementation. The ESN video experiment breakdown is in `notebooks/experiments.ipynb`.
+
+Run the staged Ant ESN visual check (compares baseline displacement from 4 to 100 reservoir units, then opens the 100-unit controller in MuJoCo; it does not record video):
+
+```bash
+python src/leak_rate_memory/visualize_esn.py
+```
+
+The full automatic video demo is a separate command: `python src/leak_rate_memory/experiments.py`.
+
+## Results and reproducibility
+
+Batch experiment CSVs are written to `results/csv/`, with progress and failures logged to `results/logs/experiments.log`. The exact settings, seeds, and interpretation of each study are documented in `src/docs/` and `src/leak_rate_memory/NOTES.md`. The experiment scripts resolve their default output directories relative to the repository or their configuration file, so they do not require machine-specific absolute paths.
+
+## Project status
+
+This is research software in progress. The CPG/ESN implementations in different folders are separate prototypes and may use different training methods and metrics. Consult the corresponding script and methodology notes before comparing results across them.
+
+## License
+
+See [LICENSE](LICENSE). The project is supervised by [Dr Arsen Abdulali](https://www.linkedin.com/in/arsen-abdulali/).
 Run the reservoir/ESN baseline:
 
 ```bash

@@ -4,13 +4,14 @@ from config import ESN_INPUT_SCALE, ESN_RESERVOIR_SIZE, ESN_SPECTRAL_RADIUS
 
 
 class LeakyESN:
-    def __init__(self, obs_dim, action_dim, leak_rate, memory_rate, seed):
+    def __init__(self, obs_dim, action_dim, leak_rate, memory_rate, seed,
+                 reservoir_size=ESN_RESERVOIR_SIZE):
         rng = np.random.default_rng(seed)
         self.obs_dim = obs_dim
         self.action_dim = action_dim
         self.leak_rate = leak_rate
         self.memory_rate = memory_rate
-        size = ESN_RESERVOIR_SIZE
+        size = reservoir_size
         self.win = rng.uniform(-ESN_INPUT_SCALE, ESN_INPUT_SCALE,
                                (size, obs_dim)).astype(np.float32)
         w = rng.normal(0, 1 / np.sqrt(size), (size, size))

@@ -3,7 +3,7 @@
 Run the automatic demo from the repository root:
 
 ```powershell
-python "src/Leaky rate and Memory testing/experiments.py"
+python src/leak_rate_memory/experiments.py
 ```
 
 It trains one ESN per robot, then records four environment clips for Ant, four
@@ -23,7 +23,7 @@ run writes a new timestamped folder here, split into `ant/` and `swimmer/`.
 
 The Swimmer sand condition represents resistance in the water above a sandy
 bottom, not a Swimmer moving over dry sand. These demo conditions are defined
-in `src/Leaky rate and Memory testing/config.py` and built by `envs.py`.
+in `src/leak_rate_memory/config.py` and built by `envs.py`.
 
 The experiment runner changes scenes on a fixed schedule. Controller inputs
 remain robot observations; environment names are used only to build the scene

@@ -1,7 +1,7 @@
 """Educational grid search for Hopf CPG parameters on Ant and Swimmer.
 
 Run from the repository root with:
-    python "CPG tuning.py" --steps 500 --trials 3
+    python scripts/cpg_tuning.py --steps 500 --trials 2
 
 This standalone example uses Hopf oscillators; ``src/controllers/cpg.py`` uses
 sinusoids, so the script makes the difference explicit while reusing the same
@@ -16,8 +16,65 @@ import xml.etree.ElementTree as ET
 
 import gymnasium as gym
 import numpy as np
-import mujoco.viewer 
+import torch
+from torch import nn
 
+
+# STEP 0: Keep the command-line defaults in one place. The notebook imports
+# these values so its walkthrough uses the same grid as this script.
+DEFAULT_STEPS = 500
+DEFAULT_TRIALS = 2
+DEFAULT_SEED = 42
+DEFAULT_AMPLITUDES = (0.3, 0.6, 0.9)
+DEFAULT_FREQUENCIES = (0.5, 1.0, 1.5)
+DEFAULT_MUS = (0.5, 1.0)
+DEFAULT_ALPHAS = (2.0, 5.0)
+
+
+class DifferentiableHopfCPG(nn.Module):
+    """Autograd-compatible Hopf CPG shared by Ant and Swimmer.
+
+    The oscillator state, CPG parameters, and actuator phase offsets are all
+    differentiable. MuJoCo remains an external rollout/evaluation boundary;
+    gradients cannot pass through its contacts and dynamics.
+    """
+
+    def __init__(self, action_dim, dt, amplitude=0.5, frequency=1.0,
+                 mu=0.75, alpha=3.0, phase_offsets=None):
+        super().__init__()
+        self.action_dim = int(action_dim)
+        self.dt = float(dt)
+        if phase_offsets is None:
+            phase_offsets = torch.linspace(
+                0.0, 2.0 * torch.pi, self.action_dim + 1)[:-1]
+        self.amplitude = nn.Parameter(torch.tensor(float(amplitude)))
+        self.frequency = nn.Parameter(torch.tensor(float(frequency)))
+        self.mu = nn.Parameter(torch.tensor(float(mu)))
+        self.alpha = nn.Parameter(torch.tensor(float(alpha)))
+        self.phase_offsets = nn.Parameter(torch.as_tensor(phase_offsets).clone())
+        self.register_buffer("state", torch.zeros(self.action_dim, 2))
+        self.reset_state()
+
+    def reset_state(self):
+        radius = torch.sqrt(torch.clamp(self.mu, min=1e-6))
+        phase = self.phase_offsets
+        self.state = torch.stack((radius * torch.cos(phase),
+                                  radius * torch.sin(phase)), dim=1)
+
+    def forward(self, amplitude_scale=1.0):
+        x, y = self.state[:, 0], self.state[:, 1]
+        radius_sq = x.square() + y.square()
+        omega = 2.0 * torch.pi * self.frequency
+        derivative = torch.stack((
+            self.alpha * (self.mu - radius_sq) * x - omega * y,
+            self.alpha * (self.mu - radius_sq) * y + omega * x,
+        ), dim=1)
+        self.state = self.state + self.dt * derivative
+        # tanh is smooth and keeps actions inside the motor range.
+        return torch.tanh(amplitude_scale * self.amplitude * self.state[:, 0])
+
+
+# STEP 1: Build a temporary rough Ant course for the optional adaptive GUI.
 def make_rough_ant_xml(directory):
     """Create a temporary Ant model with raised blocks along its forward path."""
     import gymnasium.envs.mujoco.ant_v5 as ant_module
@@ -43,6 +100,8 @@ def make_rough_ant_xml(directory):
     return path
 
 
+# STEP 2: Run the optional GUI demo. Its hand-coded x-position roughness map
+# and posture/speed adjustments are separate from the fixed-parameter sweep.
 def run_adaptive_ant(seed, steps, amplitude, frequency, mu, alpha):
     """Run a GUI Ant episode with terrain and posture feedback adjustments."""
     with tempfile.TemporaryDirectory(prefix="hopf_ant_track_") as temp_dir:
@@ -109,11 +168,13 @@ def run_adaptive_ant(seed, steps, amplitude, frequency, mu, alpha):
             env.close()
 
 
+# STEP 3: Convert oscillator x states into bounded robot motor commands.
 def hopf_actions(state, amplitude):
     """Return oscillator x values scaled to actuator commands."""
     return np.asarray(amplitude * state[:, 0], dtype=np.float32)
 
 
+# STEP 4: Evaluate one fixed Hopf parameter setting on one seeded episode.
 def run_episode(env_name, seed, steps, amplitude, frequency, mu, alpha):
     env = gym.make(env_name)
     try:
@@ -121,8 +182,8 @@ def run_episode(env_name, seed, steps, amplitude, frequency, mu, alpha):
         n = int(np.prod(env.action_space.shape))
         dt = float(env.unwrapped.dt)
 
-        # Start oscillators evenly around the limit cycle. The Hopf dynamics
-        # converge toward radius sqrt(mu); omega=2*pi*frequency (rad/s).
+        # Oscillators start evenly phased at radius sqrt(mu), already on the
+        # ideal limit cycle. They are independent: there is no coupling term.
         phases = np.linspace(0.0, 2.0 * np.pi, n, endpoint=False)
         radius = np.sqrt(mu)
         state = np.column_stack((radius * np.cos(phases), radius * np.sin(phases)))
@@ -150,6 +211,8 @@ def run_episode(env_name, seed, steps, amplitude, frequency, mu, alpha):
         env.close()
 
 
+# STEP 5: Evaluate the Cartesian product of parameter values and rank by
+# mean forward velocity; mean reward is reported as a secondary metric.
 def tune(env_name, seeds, steps, amplitudes, frequencies, mus, alphas):
     """Evaluate a small parameter grid and rank by mean forward velocity."""
     candidates = list(product(amplitudes, frequencies, mus, alphas))
@@ -163,7 +226,8 @@ def tune(env_name, seeds, steps, amplitudes, frequencies, mus, alphas):
         mean_velocity = float(np.mean([episode[1] for episode in episodes]))
         results.append((mean_velocity, mean_reward, amplitude, frequency, mu, alpha))
 
-    results.sort(reverse=True)
+    # Stable, explicit ranking: forward velocity first, reward only breaks ties.
+    results.sort(key=lambda row: (row[0], row[1]), reverse=True)
     print(f"\n{env_name}: tested {len(candidates)} settings over {len(seeds)} seed(s)")
     print("rank  amplitude  frequency(Hz)  mu  alpha  mean_forward_velocity  mean_reward")
     for rank, row in enumerate(results[:5], start=1):
@@ -173,18 +237,24 @@ def tune(env_name, seeds, steps, amplitudes, frequencies, mus, alphas):
     best = results[0]
     print("Best setting (amplitude, frequency, mu, alpha): "
           f"({best[2]:.3f}, {best[3]:.3f}, {best[4]:.1f}, {best[5]:.1f})")
+    return results
 
 
+# STEP 6: Parse the grid and either run both robot sweeps or the optional GUI.
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--steps", type=int, default=500)
-    parser.add_argument("--trials", type=int, default=2,
+    parser.add_argument("--steps", type=int, default=DEFAULT_STEPS)
+    parser.add_argument("--trials", type=int, default=DEFAULT_TRIALS,
                         help="Number of fixed seeds used to compare each setting")
-    parser.add_argument("--seed", type=int, default=42)
-    parser.add_argument("--amplitudes", type=float, nargs="+", default=[0.3, 0.6, 0.9])
-    parser.add_argument("--frequencies", type=float, nargs="+", default=[0.5, 1.0, 1.5])
-    parser.add_argument("--mus", type=float, nargs="+", default=[0.5, 1.0])
-    parser.add_argument("--alphas", type=float, nargs="+", default=[2.0, 5.0])
+    parser.add_argument("--seed", type=int, default=DEFAULT_SEED)
+    parser.add_argument("--amplitudes", type=float, nargs="+",
+                        default=list(DEFAULT_AMPLITUDES))
+    parser.add_argument("--frequencies", type=float, nargs="+",
+                        default=list(DEFAULT_FREQUENCIES))
+    parser.add_argument("--mus", type=float, nargs="+",
+                        default=list(DEFAULT_MUS))
+    parser.add_argument("--alphas", type=float, nargs="+",
+                        default=list(DEFAULT_ALPHAS))
     parser.add_argument("--gui", action="store_true",
                         help="Show Ant adapting on a rough track in a live MuJoCo window")
     args = parser.parse_args()

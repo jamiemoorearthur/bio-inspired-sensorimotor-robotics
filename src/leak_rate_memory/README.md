@@ -1,5 +1,5 @@
 # Leaky rate and memory experiment
-From the repository root, run `python "src/Leaky rate and Memory testing/run.py"`.
+From the repository root, run `python src/leak_rate_memory/run.py`.
 Controllers receive the robot observation. Condition labels are used only by
 `envs.py` to construct the physical environment and by the evaluation CSV log.
 
@@ -28,7 +28,7 @@ not a geometrically uneven floor.
 
 ## Automatic video demo
 
-From the repository root, run `python "src/Leaky rate and Memory testing/experiments.py"`.
+From the repository root, run `python src/leak_rate_memory/experiments.py`.
 It trains one ESN per robot, then records four conditions per robot plus an
 Ant environment-switching clip. Demo training uses the same 12 candidate
 episodes per robot as the configured benchmark budget. Its objective includes
@@ -38,6 +38,25 @@ Training JSON records measured displacement and action effort; the selected
 direction can vary. No keypad input is needed. The MuJoCo viewer opens during
 recording. Videos are grouped by robot in a new timestamped directory under
 `results/videos/`.
+
+## Staged visual test (no recording)
+
+To inspect the learned ESN controller before recording videos, run from the
+repository root:
+
+```bash
+python src/leak_rate_memory/visualize_esn.py
+```
+
+The Ant readout is optimized on the even baseline with forward displacement
+as its selection objective for each reservoir size in
+`ANT_VISUAL_RESERVOIR_SIZES` (from 4 through 100 units). Every size gets the
+same seed and candidate budget. The comparison is printed before the selected
+100-unit configuration is shown in the viewer. It reports reward,
+displacement, mean squared action, and latest motor commands at progressive
+step milestones configured in `config.py`. The ESN receives robot
+observations only. No video or result files are saved. Close the viewer to
+stop the current visualization.
 
 At the end of a run, `experiments.py` prints the selected ESN configuration
 for each robot and writes `training_summary.png` and `training_summary.json`
