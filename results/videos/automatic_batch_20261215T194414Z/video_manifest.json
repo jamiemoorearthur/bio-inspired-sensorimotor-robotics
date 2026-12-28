@@ -1,0 +1,120 @@
+{
+  "seed": 42,
+  "environments": [
+    "even",
+    "uneven",
+    "water",
+    "sand"
+  ],
+  "policy_inputs": "robot observations only",
+  "records": [
+    {
+      "robot": "ant",
+      "environment": "even",
+      "controller": "esn",
+      "leak_rate": 0.5,
+      "memory_rate": 0.5,
+      "seed": 42,
+      "steps": 500,
+      "video": "automatic_batch_20261215T194414Z\\ant\\ant_even_esn_seed42.mp4"
+    },
+    {
+      "robot": "ant",
+      "environment": "uneven",
+      "controller": "esn",
+      "leak_rate": 0.5,
+      "memory_rate": 0.5,
+      "seed": 42,
+      "steps": 13,
+      "video": "automatic_batch_20261215T194414Z\\ant\\ant_uneven_esn_seed42.mp4"
+    },
+    {
+      "robot": "ant",
+      "environment": "water",
+      "controller": "esn",
+      "leak_rate": 0.5,
+      "memory_rate": 0.5,
+      "seed": 42,
+      "steps": 500,
+      "video": "automatic_batch_20261215T194414Z\\ant\\ant_water_esn_seed42.mp4"
+    },
+    {
+      "robot": "ant",
+      "environment": "sand",
+      "controller": "esn",
+      "leak_rate": 0.5,
+      "memory_rate": 0.5,
+      "seed": 42,
+      "steps": 18,
+      "video": "automatic_batch_20261215T194414Z\\ant\\ant_sand_esn_seed42.mp4"
+    },
+    {
+      "robot": "swimmer",
+      "environment": "even",
+      "controller": "esn",
+      "leak_rate": 0.5,
+      "memory_rate": 0.5,
+      "seed": 42,
+      "steps": 500,
+      "video": "automatic_batch_20261215T194414Z\\swimmer\\swimmer_even_esn_seed42.mp4"
+    },
+    {
+      "robot": "swimmer",
+      "environment": "uneven",
+      "controller": "esn",
+      "leak_rate": 0.5,
+      "memory_rate": 0.5,
+      "seed": 42,
+      "steps": 500,
+      "video": "automatic_batch_20261215T194414Z\\swimmer\\swimmer_uneven_esn_seed42.mp4"
+    },
+    {
+      "robot": "swimmer",
+      "environment": "water",
+      "controller": "esn",
+      "leak_rate": 0.5,
+      "memory_rate": 0.5,
+      "seed": 42,
+      "steps": 500,
+      "video": "automatic_batch_20261215T194414Z\\swimmer\\swimmer_water_esn_seed42.mp4"
+    },
+    {
+      "robot": "swimmer",
+      "environment": "sand",
+      "controller": "esn",
+      "leak_rate": 0.5,
+      "memory_rate": 0.5,
+      "seed": 42,
+      "steps": 500,
+      "video": "automatic_batch_20261215T194414Z\\swimmer\\swimmer_sand_esn_seed42.mp4"
+    },
+    {
+      "robot": "ant",
+      "environment": "automatic_cycle",
+      "controller": "esn",
+      "leak_rate": 0.5,
+      "memory_rate": 0.5,
+      "seed": 42,
+      "steps": 1506,
+      "transitions": [
+        {
+          "environment": "even",
+          "step": 0
+        },
+        {
+          "environment": "uneven",
+          "step": 500
+        },
+        {
+          "environment": "water",
+          "step": 506
+        },
+        {
+          "environment": "sand",
+          "step": 1006
+        }
+      ],
+      "video": "automatic_batch_20261215T194414Z\\ant\\ant_esn_auto_switch_seed42.mp4"
+    }
+  ]
+}

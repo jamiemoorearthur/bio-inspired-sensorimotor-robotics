@@ -1,0 +1,111 @@
+"""All experiment constants. Freeze before collecting any result."""
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT = Path(__file__).resolve().parent / "results"
+SEED = 42
+TRAIN_EVALS = 12
+TEST_EVALS = 10
+MAX_STEPS = 500
+POPULATION = 6
+GENERATIONS = 2
+ELITE_COUNT = 2
+INITIAL_STD = 0.35
+MIN_STD = 0.05
+ESN_RESERVOIR_SIZE = 100
+ESN_SPECTRAL_RADIUS = 0.9
+ESN_INPUT_SCALE = 0.5
+LEAK_RATES = (0.1, 0.5, 0.9)
+MEMORY_RATES = (0.1, 0.5, 0.9)
+CPG_DT = 0.01
+CPG_AMPLITUDE = 0.5
+CPG_FREQUENCY = 1.0
+OPTIMIZER_DECAY = 0.7
+EVAL_SEED_OFFSET = 0
+CPG_PARAMETER_COUNT = 2
+VIDEO_LEAK_RATE = 0.5
+VIDEO_MEMORY_RATE = 0.5
+VIDEO_FPS = 30
+VIDEO_WIDTH = 640
+VIDEO_HEIGHT = 480
+VIEWER_POLL_SECONDS = 0.01
+VIDEO_OUT = ROOT / "results" / "videos"
+VIDEO_RUN_ID_FORMAT = "%Y%m%dT%H%M%SZ"
+DEMO_ENVIRONMENTS = ("even", "uneven", "water", "sand")
+DEMO_STEPS_PER_ENVIRONMENT = MAX_STEPS
+DEMO_SWITCH_SEED_OFFSET = 1
+DEMO_TRAIN_POPULATION = POPULATION
+DEMO_TRAIN_GENERATIONS = GENERATIONS
+DEMO_TRAIN_EPISODES = DEMO_TRAIN_POPULATION * DEMO_TRAIN_GENERATIONS
+DEMO_PROGRESS_WEIGHT = 100.0
+DEMO_CONTROL_COST = 0.01
+DEMO_ACTION_BONUS = 3000.0
+DEMO_EPISODE_STEPS = 500
+ANT_VISUAL_RESERVOIR_SIZES = (4, 8, 16, 32, 64, 100)
+VISUAL_TEST_STEPS = (25, 50, 100, 250, 500)
+ANT_VISUAL_TRAIN_STAGES = (6, 12, 24, 36)
+SUMMARY_PNG_NAME = "training_summary.png"
+SUMMARY_JSON_NAME = "training_summary.json"
+SUMMARY_IMAGE_SIZE = (1100, 620)
+SUMMARY_MARGIN = 70
+SUMMARY_ROW_SPACING = 52
+SUMMARY_PANEL_HEIGHT = 150
+SUMMARY_BAR_HEIGHT = 20
+SUMMARY_BAR_MAX_WIDTH = 760
+SUMMARY_ANT_COLOR = (54, 113, 173)
+SUMMARY_SWIMMER_COLOR = (226, 132, 54)
+SUMMARY_TEXT_COLOR = (35, 39, 43)
+SUMMARY_MUTED_COLOR = (105, 111, 118)
+SUMMARY_AXIS_COLOR = (190, 195, 200)
+SUMMARY_BACKGROUND = (255, 255, 255)
+WATER_DENSITY = 10.0
+WATER_VISCOSITY = 0.4
+SWIMMER_EVEN_VISCOSITY = 0.05
+SWIMMER_SAND_VISCOSITY = 0.8
+WATER_SURFACE_HEIGHT = 0.2
+WATER_SURFACE_SIZE = (40.0, 40.0, 0.01)
+WATER_SURFACE_RGBA = (0.1, 0.45, 0.9, 0.28)
+SAND_FRICTION = (1.5, 0.5, 0.5)
+SAND_RGBA = (0.82, 0.66, 0.38, 1.0)
+UNEVEN_TILE_HALF_EXTENTS = (0.39, 0.39)
+UNEVEN_TILE_FRICTION = (1.0, 0.5, 0.5)
+UNEVEN_TILE_RGBA = (0.36, 0.42, 0.3, 1.0)
+UNEVEN_TERRAIN_TILES = (
+    (-2.4, -1.6, 0.015, 0.015), (-1.6, -1.6, 0.025, 0.025),
+    (-0.8, -1.6, 0.01, 0.01), (0.0, -1.6, 0.03, 0.03),
+    (0.8, -1.6, 0.02, 0.02), (1.6, -1.6, 0.01, 0.01),
+    (2.4, -1.6, 0.025, 0.025), (-2.4, -0.8, 0.03, 0.03),
+    (-1.6, -0.8, 0.01, 0.01), (-0.8, -0.8, 0.025, 0.025),
+    (0.0, -0.8, 0.015, 0.015), (0.8, -0.8, 0.03, 0.03),
+    (1.6, -0.8, 0.015, 0.015), (2.4, -0.8, 0.02, 0.02),
+    (-2.4, 0.0, 0.01, 0.01), (-1.6, 0.0, 0.025, 0.025),
+    (-0.8, 0.0, 0.015, 0.015), (0.0, 0.0, 0.03, 0.03),
+    (0.8, 0.0, 0.01, 0.01), (1.6, 0.0, 0.025, 0.025),
+    (2.4, 0.0, 0.015, 0.015), (-2.4, 0.8, 0.02, 0.02),
+    (-1.6, 0.8, 0.03, 0.03), (-0.8, 0.8, 0.01, 0.01),
+    (0.0, 0.8, 0.025, 0.025), (0.8, 0.8, 0.015, 0.015),
+    (1.6, 0.8, 0.03, 0.03), (2.4, 0.8, 0.01, 0.01),
+    (-2.4, 1.6, 0.025, 0.025), (-1.6, 1.6, 0.015, 0.015),
+    (-0.8, 1.6, 0.03, 0.03), (0.0, 1.6, 0.01, 0.01),
+    (0.8, 1.6, 0.025, 0.025), (1.6, 1.6, 0.015, 0.015),
+    (2.4, 1.6, 0.03, 0.03),
+)
+SWIMMER_CURRENT_FORCE = 0.05
+SWIMMER_CURRENT_PERIOD = 100
+SWIMMER_CURRENT_DIRECTIONS = (1.0, -1.0)
+CONDITIONS = (
+    ("ant", "flat", 0.0),
+    ("ant", "slope", 0.15),
+    ("ant", "rough", 0.3),
+    ("swimmer", "low", 1.0),
+    ("swimmer", "medium", 1.5),
+    ("swimmer", "high", 2.0),
+)
+
+# Hopf CPG optimizer comparison in the walkthrough notebook.
+DEMO_CPG_FINETUNE_TERRAINS = ("uneven", "water", "sand")
+DEMO_CPG_GRADIENT_RATE = 0.1
+DEMO_CPG_BO_EXPLORATION = 0.01
+DEMO_CPG_COMPARISON_CSV = "cpg_finetuning_comparison.csv"
+DEMO_CPG_BEST_CSV = "cpg_finetuning_best.csv"
+DEMO_CPG_STARTING_SETTINGS = 3
