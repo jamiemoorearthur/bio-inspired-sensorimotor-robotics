@@ -161,37 +161,44 @@ python -m src.simulations.run_experiments --episodes 1 --steps 500 --seeds 42 43
 
 ## Research Roadmap and Key Milestones
 
-The project is organised around three linked milestones, working towards the **IROS 2027 conference paper submission deadline in March 2027**.
+The research roadmap progresses from **CPG-based gait generation and energy-penalised simulation** to ESN training and closed-loop sensorimotor evaluation, with the aim of preparing an **IROS 2027 conference paper for the March 2027 submission deadline**.
 
-| Deadline | Milestone | Main activities and deliverables |
-|---|---|---|
-| **By 31 December 2026** | **Design engineering and custom framework** | Finalise the system architecture and custom experimental framework for closed-loop sensorimotor control; define the ESN observation-to-action pathway using the existing MuJoCo observation vector; complete the controller integration design, configuration structure, simulation workflow, logging and performance-measurement pipeline. Establish a reproducible framework for testing the robot without adding a separate input channel. |
-| **January 2027** | **State-of-the-art review and conference paper write-up** | Develop the state-of-the-art (SOTA) review covering CPG-based locomotion, reservoir computing / ESNs, sensory feedback and adaptive sensorimotor coordination. Write the conference-paper draft for IROS 2027, including the research problem, motivation, related work, methodology, custom framework and experimental design. Incorporate available simulation results and clearly identify any remaining experiments. |
-| **March 2027** | **IROS 2027 paper submission** | Complete the experimental evaluation, consolidate quantitative and qualitative results, refine the discussion and limitations, finalise figures and references, and submit the conference paper by the March 2027 deadline. |
+### Current progress — December 2026
 
-### Work packages towards the milestones
+**Current stage: implementing and simulating gait patterns using three CPG configurations, with an energy-penalised objective, ahead of ESN model training.**
 
-1. **Custom framework and design engineering — December 2026**
-   - Finalise the closed-loop architecture connecting MuJoCo observations, ESN recurrent state, readout and actuator commands.
-   - Integrate the trained ESN readout into the MuJoCo reservoir controller, ensuring observation and action dimensions match each robot environment.
-   - Retain the existing environment observation vector as the feedback input; do not introduce an additional independent sensor channel.
-   - Establish reproducible configurations, simulation execution, logging, video capture and CSV performance reporting.
-   - Verify the framework through controlled simulation tests and document its design decisions.
+The immediate research task is to establish and assess rhythmic gait generation across the three CPG approaches. Their gait patterns are being implemented and simulated in the robot environment, with penalised energy incorporated into the control/objective formulation. This CPG phase is intended to provide a baseline and inform the subsequent ESN training stage. The three CPG variants and their comparative results should be treated as in progress until implementation and evaluation are complete.
 
-2. **State of the art and paper development — January 2027**
-   - Review biological motor control, CPG architectures, reservoir computing, ESN temporal dynamics and closed-loop sensory feedback.
-   - Position the research gap and contribution in relation to existing bio-inspired locomotion and adaptive control literature.
-   - Draft the IROS 2027 conference paper: abstract, introduction, related work, problem formulation, system architecture, methodology and experimental protocol.
-   - Integrate the results available at that stage, while distinguishing completed findings from planned or ongoing experiments.
+| Deadline | Milestone | Main activities and deliverables | Status |
+|---|---|---|---|
+| **By 31 December 2026** | **CPG gait implementation and custom simulation framework** | Implement and simulate gait patterns through three CPG configurations; apply an energy-penalised objective; inspect gait generation and simulation behaviour; establish reproducible experiments and metrics. Use these CPG trials as the foundation before training the ESN. | **In progress** |
+| **January 2027** | **ESN training, state-of-the-art review and paper development** | Train and evaluate the ESN using the established CPG/gait workflow; develop the SOTA review on CPGs, reservoir computing/ESNs, energy-aware locomotion and sensorimotor feedback; draft the IROS paper with methodology, framework, experimental design and results available to date. | Planned |
+| **February–March 2027** | **Experimental evaluation and IROS 2027 submission** | Complete trained-ESN integration and comparative experiments; analyse locomotion performance, energy/control effort, stability and repeatability; finalise figures, discussion, limitations and references; submit the conference paper by the March deadline. | Planned |
 
-3. **Experimental completion and submission — February to March 2027**
-   - Run repeated-seed comparisons between CPG, untrained reservoir baseline and trained ESN feedback controller.
-   - Test response to changes in the robot's observed state and suitable perturbations, assessing whether closed-loop feedback supports adaptive behaviour.
-   - Analyse reward, displacement, velocity, control effort, stability and repeatability.
-   - Finalise plots, tables, results, discussion, limitations and references.
-   - Complete internal review and submit by the IROS 2027 March 2027 paper deadline.
+### Work packages and key milestones
 
-The roadmap is a target plan. The current repository state documents the implemented baseline simulation pipeline and the separate Hopf-sequence ESN readout-training workflow; trained ESN integration and demonstrated adaptive MuJoCo performance remain development and evaluation tasks.
+1. **CPG gait generation and energy-penalised simulation — December 2026**
+   - Implement the three CPG configurations for rhythmic robot gait generation.
+   - Attempt and iterate on gait-pattern simulation in the MuJoCo robot environment.
+   - Incorporate a penalised-energy term into the controller objective to account for energy/control cost alongside locomotion behaviour.
+   - Compare gait outputs and simulation behaviour across the CPG configurations; record metrics and observations where available.
+   - Stabilise the custom simulation workflow and establish a reproducible CPG baseline before commencing ESN model training.
+
+2. **ESN training and state-of-the-art write-up — January 2027**
+   - Use the CPG gait-generation phase as the basis for the next ESN training and integration stage.
+   - Train the ESN readout and assess its performance; clearly separate training results from demonstrated closed-loop MuJoCo adaptation.
+   - Review biological motor control, CPG architectures, reservoir computing, ESN temporal dynamics, energy-aware locomotion and sensory feedback.
+   - Draft the IROS 2027 paper, including research motivation, related work, problem formulation, architecture, methodology and experimental protocol.
+   - Incorporate results that have been validated, marking ongoing experiments transparently.
+
+3. **Comparative evaluation and submission — February to March 2027**
+   - Evaluate the CPG configurations against the trained ESN controller using consistent simulation conditions and repeated seeds where feasible.
+   - Assess locomotion outcomes and energy/control-effort measures, alongside reward, displacement, velocity, stability and repeatability.
+   - Test the ESN's use of the robot's existing environment observations for closed-loop control; do not claim adaptive performance until demonstrated experimentally.
+   - Consolidate quantitative and qualitative results, figures, tables, discussion, limitations and references.
+   - Complete internal review and submit the IROS 2027 conference paper by the March 2027 deadline.
+
+**Progress note:** The immediate focus is currently the implementation and simulation of gait patterns across three CPG configurations with penalised energy. ESN model training follows this CPG development phase. The milestone statuses above distinguish current work from future targets; completed results will be reported only after they have been validated.
 
 ## About the Research
 
