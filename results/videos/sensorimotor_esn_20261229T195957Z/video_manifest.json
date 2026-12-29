@@ -1,0 +1,431 @@
+{
+  "controller": "self_driven_sensorimotor_esn",
+  "reservoir_size": 100,
+  "spectral_radius": 0.95,
+  "leak_rate": 0.3,
+  "washout_steps": 100,
+  "readout": "linear",
+  "video_fps": 60,
+  "video_resolution": "640x480",
+  "switch_scenes": [
+    "even",
+    "uneven",
+    "water",
+    "sand"
+  ],
+  "switch_note": "Reservoir state is NOT reset between scenes. The ESN adapts through proprioceptive feedback alone.",
+  "records": [
+    {
+      "robot": "ant",
+      "environment": "uneven",
+      "clip_type": "individual",
+      "controller": "self_driven_esn_100",
+      "steps": 500,
+      "displacement": -0.15082737844541483,
+      "reward": -175.749288190606,
+      "video_path": "results\\videos\\sensorimotor_esn_20261229T195957Z\\ant\\ant_uneven_sensorimotor_esn.mp4",
+      "reset_events": [
+        {
+          "robot": "ant",
+          "environment": "uneven",
+          "scene": null,
+          "clip_step": 33,
+          "global_step": null,
+          "fall_detected": true,
+          "reason": "torso tilt 62.0 deg exceeded 60 deg",
+          "reservoir_reset": false
+        },
+        {
+          "robot": "ant",
+          "environment": "uneven",
+          "scene": null,
+          "clip_step": 66,
+          "global_step": null,
+          "fall_detected": true,
+          "reason": "torso tilt 63.0 deg exceeded 60 deg",
+          "reservoir_reset": false
+        },
+        {
+          "robot": "ant",
+          "environment": "uneven",
+          "scene": null,
+          "clip_step": 84,
+          "global_step": null,
+          "fall_detected": true,
+          "reason": "torso tilt 72.8 deg exceeded 60 deg",
+          "reservoir_reset": false
+        },
+        {
+          "robot": "ant",
+          "environment": "uneven",
+          "scene": null,
+          "clip_step": 98,
+          "global_step": null,
+          "fall_detected": true,
+          "reason": "torso tilt 65.3 deg exceeded 60 deg",
+          "reservoir_reset": false
+        },
+        {
+          "robot": "ant",
+          "environment": "uneven",
+          "scene": null,
+          "clip_step": 247,
+          "global_step": null,
+          "fall_detected": true,
+          "reason": "torso height 1.102 m exceeded 1.00 m",
+          "reservoir_reset": false
+        },
+        {
+          "robot": "ant",
+          "environment": "uneven",
+          "scene": null,
+          "clip_step": 286,
+          "global_step": null,
+          "fall_detected": true,
+          "reason": "torso tilt 60.7 deg exceeded 60 deg",
+          "reservoir_reset": false
+        },
+        {
+          "robot": "ant",
+          "environment": "uneven",
+          "scene": null,
+          "clip_step": 343,
+          "global_step": null,
+          "fall_detected": true,
+          "reason": "torso height 1.055 m exceeded 1.00 m",
+          "reservoir_reset": false
+        },
+        {
+          "robot": "ant",
+          "environment": "uneven",
+          "scene": null,
+          "clip_step": 356,
+          "global_step": null,
+          "fall_detected": true,
+          "reason": "torso height 1.012 m exceeded 1.00 m",
+          "reservoir_reset": false
+        },
+        {
+          "robot": "ant",
+          "environment": "uneven",
+          "scene": null,
+          "clip_step": 472,
+          "global_step": null,
+          "fall_detected": true,
+          "reason": "torso tilt 63.2 deg exceeded 60 deg",
+          "reservoir_reset": false
+        }
+      ],
+      "reset_count": 9,
+      "fall_count": 9
+    },
+    {
+      "robot": "ant",
+      "environment": "water",
+      "clip_type": "individual",
+      "controller": "self_driven_esn_100",
+      "steps": 500,
+      "displacement": -0.11142779497509808,
+      "reward": -166.77931792255612,
+      "video_path": "results\\videos\\sensorimotor_esn_20261229T195957Z\\ant\\ant_water_sensorimotor_esn.mp4",
+      "reset_events": [],
+      "reset_count": 0,
+      "fall_count": 0
+    },
+    {
+      "robot": "ant",
+      "environment": "sand",
+      "clip_type": "individual",
+      "controller": "self_driven_esn_100",
+      "steps": 500,
+      "displacement": 0.997019506547546,
+      "reward": -249.57526228565726,
+      "video_path": "results\\videos\\sensorimotor_esn_20261229T195957Z\\ant\\ant_sand_sensorimotor_esn.mp4",
+      "reset_events": [
+        {
+          "robot": "ant",
+          "environment": "sand",
+          "scene": null,
+          "clip_step": 11,
+          "global_step": null,
+          "fall_detected": true,
+          "reason": "torso tilt 60.7 deg exceeded 60 deg",
+          "reservoir_reset": false
+        },
+        {
+          "robot": "ant",
+          "environment": "sand",
+          "scene": null,
+          "clip_step": 56,
+          "global_step": null,
+          "fall_detected": true,
+          "reason": "torso tilt 63.7 deg exceeded 60 deg",
+          "reservoir_reset": false
+        },
+        {
+          "robot": "ant",
+          "environment": "sand",
+          "scene": null,
+          "clip_step": 94,
+          "global_step": null,
+          "fall_detected": true,
+          "reason": "torso tilt 61.6 deg exceeded 60 deg",
+          "reservoir_reset": false
+        },
+        {
+          "robot": "ant",
+          "environment": "sand",
+          "scene": null,
+          "clip_step": 355,
+          "global_step": null,
+          "fall_detected": true,
+          "reason": "torso tilt 66.0 deg exceeded 60 deg",
+          "reservoir_reset": false
+        },
+        {
+          "robot": "ant",
+          "environment": "sand",
+          "scene": null,
+          "clip_step": 368,
+          "global_step": null,
+          "fall_detected": true,
+          "reason": "torso tilt 60.5 deg exceeded 60 deg",
+          "reservoir_reset": false
+        }
+      ],
+      "reset_count": 5,
+      "fall_count": 5
+    },
+    {
+      "robot": "swimmer",
+      "environment": "uneven",
+      "clip_type": "individual",
+      "controller": "self_driven_esn_100",
+      "steps": 500,
+      "displacement": 4.190858785203956,
+      "reward": 104.6942491838028,
+      "video_path": "results\\videos\\sensorimotor_esn_20261229T195957Z\\swimmer\\swimmer_uneven_sensorimotor_esn.mp4",
+      "reset_events": [],
+      "reset_count": 0,
+      "fall_count": 0
+    },
+    {
+      "robot": "swimmer",
+      "environment": "water",
+      "clip_type": "individual",
+      "controller": "self_driven_esn_100",
+      "steps": 500,
+      "displacement": 4.193481761142641,
+      "reward": 104.75990777365924,
+      "video_path": "results\\videos\\sensorimotor_esn_20261229T195957Z\\swimmer\\swimmer_water_sensorimotor_esn.mp4",
+      "reset_events": [],
+      "reset_count": 0,
+      "fall_count": 0
+    },
+    {
+      "robot": "swimmer",
+      "environment": "sand",
+      "clip_type": "individual",
+      "controller": "self_driven_esn_100",
+      "steps": 500,
+      "displacement": 4.1707118703851815,
+      "reward": 104.19059304145284,
+      "video_path": "results\\videos\\sensorimotor_esn_20261229T195957Z\\swimmer\\swimmer_sand_sensorimotor_esn.mp4",
+      "reset_events": [],
+      "reset_count": 0,
+      "fall_count": 0
+    },
+    {
+      "robot": "ant",
+      "environment": "behaviour_switch",
+      "clip_type": "behaviour_switch",
+      "controller": "self_driven_esn_100",
+      "scenes": [
+        "even",
+        "uneven",
+        "water",
+        "sand"
+      ],
+      "transitions": [
+        {
+          "scene": "even",
+          "global_step": 0
+        },
+        {
+          "scene": "uneven",
+          "global_step": 500
+        },
+        {
+          "scene": "water",
+          "global_step": 1000
+        },
+        {
+          "scene": "sand",
+          "global_step": 1500
+        }
+      ],
+      "scene_stats": [
+        {
+          "scene": "even",
+          "steps": 500,
+          "reward": -307.10491669642875,
+          "displacement": -0.6548237352979078
+        },
+        {
+          "scene": "uneven",
+          "steps": 500,
+          "reward": -209.98625583398493,
+          "displacement": 0.5668058802340284
+        },
+        {
+          "scene": "water",
+          "steps": 500,
+          "reward": -193.9108252748792,
+          "displacement": 0.20339113221496755
+        },
+        {
+          "scene": "sand",
+          "steps": 500,
+          "reward": -219.87605803857002,
+          "displacement": -0.18225150251620464
+        }
+      ],
+      "total_steps": 2000,
+      "video_path": "results\\videos\\sensorimotor_esn_20261229T195957Z\\ant\\ant_behaviour_switch_sensorimotor_esn.mp4",
+      "reset_events": [
+        {
+          "robot": "ant",
+          "environment": "even",
+          "scene": "even",
+          "clip_step": 32,
+          "global_step": 32,
+          "fall_detected": true,
+          "reason": "torso tilt 61.2 deg exceeded 60 deg",
+          "reservoir_reset": false
+        },
+        {
+          "robot": "ant",
+          "environment": "even",
+          "scene": "even",
+          "clip_step": 79,
+          "global_step": 79,
+          "fall_detected": true,
+          "reason": "torso tilt 62.0 deg exceeded 60 deg",
+          "reservoir_reset": false
+        },
+        {
+          "robot": "ant",
+          "environment": "even",
+          "scene": "even",
+          "clip_step": 128,
+          "global_step": 128,
+          "fall_detected": true,
+          "reason": "torso tilt 60.3 deg exceeded 60 deg",
+          "reservoir_reset": false
+        },
+        {
+          "robot": "ant",
+          "environment": "even",
+          "scene": "even",
+          "clip_step": 427,
+          "global_step": 427,
+          "fall_detected": true,
+          "reason": "torso tilt 63.3 deg exceeded 60 deg",
+          "reservoir_reset": false
+        },
+        {
+          "robot": "ant",
+          "environment": "even",
+          "scene": "even",
+          "clip_step": 475,
+          "global_step": 475,
+          "fall_detected": true,
+          "reason": "torso height 1.001 m exceeded 1.00 m",
+          "reservoir_reset": false
+        },
+        {
+          "robot": "ant",
+          "environment": "water",
+          "scene": "water",
+          "clip_step": 346,
+          "global_step": 1346,
+          "fall_detected": true,
+          "reason": "torso tilt 60.4 deg exceeded 60 deg",
+          "reservoir_reset": false
+        },
+        {
+          "robot": "ant",
+          "environment": "sand",
+          "scene": "sand",
+          "clip_step": 58,
+          "global_step": 1558,
+          "fall_detected": true,
+          "reason": "torso tilt 61.8 deg exceeded 60 deg",
+          "reservoir_reset": false
+        },
+        {
+          "robot": "ant",
+          "environment": "sand",
+          "scene": "sand",
+          "clip_step": 121,
+          "global_step": 1621,
+          "fall_detected": true,
+          "reason": "torso tilt 60.1 deg exceeded 60 deg",
+          "reservoir_reset": false
+        },
+        {
+          "robot": "ant",
+          "environment": "sand",
+          "scene": "sand",
+          "clip_step": 199,
+          "global_step": 1699,
+          "fall_detected": true,
+          "reason": "torso tilt 62.3 deg exceeded 60 deg",
+          "reservoir_reset": false
+        },
+        {
+          "robot": "ant",
+          "environment": "sand",
+          "scene": "sand",
+          "clip_step": 242,
+          "global_step": 1742,
+          "fall_detected": true,
+          "reason": "torso tilt 63.5 deg exceeded 60 deg",
+          "reservoir_reset": false
+        },
+        {
+          "robot": "ant",
+          "environment": "sand",
+          "scene": "sand",
+          "clip_step": 273,
+          "global_step": 1773,
+          "fall_detected": true,
+          "reason": "torso tilt 62.9 deg exceeded 60 deg",
+          "reservoir_reset": false
+        },
+        {
+          "robot": "ant",
+          "environment": "sand",
+          "scene": "sand",
+          "clip_step": 294,
+          "global_step": 1794,
+          "fall_detected": true,
+          "reason": "torso tilt 61.3 deg exceeded 60 deg",
+          "reservoir_reset": false
+        },
+        {
+          "robot": "ant",
+          "environment": "sand",
+          "scene": "sand",
+          "clip_step": 388,
+          "global_step": 1888,
+          "fall_detected": true,
+          "reason": "torso tilt 60.5 deg exceeded 60 deg",
+          "reservoir_reset": false
+        }
+      ],
+      "reset_count": 13,
+      "fall_count": 13
+    }
+  ]
+}

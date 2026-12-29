@@ -1,0 +1,8 @@
+robot,environment,clip_type,controller,steps,displacement,reward,video_path,reset_count,fall_count
+ant,uneven,individual,self_driven_esn_100,500,-0.15082737844541483,-175.749288190606,results\videos\sensorimotor_esn_20261229T195957Z\ant\ant_uneven_sensorimotor_esn.mp4,9,9
+ant,water,individual,self_driven_esn_100,500,-0.11142779497509808,-166.77931792255612,results\videos\sensorimotor_esn_20261229T195957Z\ant\ant_water_sensorimotor_esn.mp4,0,0
+ant,sand,individual,self_driven_esn_100,500,0.997019506547546,-249.57526228565726,results\videos\sensorimotor_esn_20261229T195957Z\ant\ant_sand_sensorimotor_esn.mp4,5,5
+swimmer,uneven,individual,self_driven_esn_100,500,4.190858785203956,104.6942491838028,results\videos\sensorimotor_esn_20261229T195957Z\swimmer\swimmer_uneven_sensorimotor_esn.mp4,0,0
+swimmer,water,individual,self_driven_esn_100,500,4.193481761142641,104.75990777365924,results\videos\sensorimotor_esn_20261229T195957Z\swimmer\swimmer_water_sensorimotor_esn.mp4,0,0
+swimmer,sand,individual,self_driven_esn_100,500,4.1707118703851815,104.19059304145284,results\videos\sensorimotor_esn_20261229T195957Z\swimmer\swimmer_sand_sensorimotor_esn.mp4,0,0
+ant,behaviour_switch,behaviour_switch,self_driven_esn_100,,,,results\videos\sensorimotor_esn_20261229T195957Z\ant\ant_behaviour_switch_sensorimotor_esn.mp4,13,13
