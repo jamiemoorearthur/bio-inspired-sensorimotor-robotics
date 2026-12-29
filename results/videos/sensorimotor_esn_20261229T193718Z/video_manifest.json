@@ -1,0 +1,137 @@
+{
+  "controller": "self_driven_sensorimotor_esn",
+  "reservoir_size": 100,
+  "spectral_radius": 0.95,
+  "leak_rate": 0.3,
+  "washout_steps": 100,
+  "readout": "linear",
+  "video_fps": 30,
+  "video_resolution": "640x480",
+  "switch_scenes": [
+    "even",
+    "uneven",
+    "water",
+    "sand"
+  ],
+  "switch_note": "Reservoir state is NOT reset between scenes. The ESN adapts through proprioceptive feedback alone.",
+  "records": [
+    {
+      "robot": "ant",
+      "environment": "uneven",
+      "clip_type": "individual",
+      "controller": "self_driven_esn_100",
+      "steps": 64,
+      "displacement": -0.25838058540211717,
+      "reward": -37.20990163598916,
+      "video_path": "results\\videos\\sensorimotor_esn_20261229T193718Z\\ant\\ant_uneven_sensorimotor_esn.mp4"
+    },
+    {
+      "robot": "ant",
+      "environment": "water",
+      "clip_type": "individual",
+      "controller": "self_driven_esn_100",
+      "steps": 500,
+      "displacement": -0.11142779497509808,
+      "reward": -166.77931792255612,
+      "video_path": "results\\videos\\sensorimotor_esn_20261229T193718Z\\ant\\ant_water_sensorimotor_esn.mp4"
+    },
+    {
+      "robot": "ant",
+      "environment": "sand",
+      "clip_type": "individual",
+      "controller": "self_driven_esn_100",
+      "steps": 176,
+      "displacement": -1.1562393898298005,
+      "reward": -125.44673699608958,
+      "video_path": "results\\videos\\sensorimotor_esn_20261229T193718Z\\ant\\ant_sand_sensorimotor_esn.mp4"
+    },
+    {
+      "robot": "swimmer",
+      "environment": "uneven",
+      "clip_type": "individual",
+      "controller": "self_driven_esn_100",
+      "steps": 500,
+      "displacement": 4.190858785203956,
+      "reward": 104.6942491838028,
+      "video_path": "results\\videos\\sensorimotor_esn_20261229T193718Z\\swimmer\\swimmer_uneven_sensorimotor_esn.mp4"
+    },
+    {
+      "robot": "swimmer",
+      "environment": "water",
+      "clip_type": "individual",
+      "controller": "self_driven_esn_100",
+      "steps": 500,
+      "displacement": 4.193481761142641,
+      "reward": 104.75990777365924,
+      "video_path": "results\\videos\\sensorimotor_esn_20261229T193718Z\\swimmer\\swimmer_water_sensorimotor_esn.mp4"
+    },
+    {
+      "robot": "swimmer",
+      "environment": "sand",
+      "clip_type": "individual",
+      "controller": "self_driven_esn_100",
+      "steps": 500,
+      "displacement": 4.1707118703851815,
+      "reward": 104.19059304145284,
+      "video_path": "results\\videos\\sensorimotor_esn_20261229T193718Z\\swimmer\\swimmer_sand_sensorimotor_esn.mp4"
+    },
+    {
+      "robot": "ant",
+      "environment": "behaviour_switch",
+      "clip_type": "behaviour_switch",
+      "controller": "self_driven_esn_100",
+      "scenes": [
+        "even",
+        "uneven",
+        "water",
+        "sand"
+      ],
+      "transitions": [
+        {
+          "scene": "even",
+          "global_step": 0
+        },
+        {
+          "scene": "uneven",
+          "global_step": 500
+        },
+        {
+          "scene": "water",
+          "global_step": 1000
+        },
+        {
+          "scene": "sand",
+          "global_step": 1500
+        }
+      ],
+      "scene_stats": [
+        {
+          "scene": "even",
+          "steps": 500,
+          "reward": -314.3580980983681,
+          "displacement": -0.23172183404948882
+        },
+        {
+          "scene": "uneven",
+          "steps": 500,
+          "reward": -262.49923145864494,
+          "displacement": 1.2970334701650639
+        },
+        {
+          "scene": "water",
+          "steps": 500,
+          "reward": -167.7158907543646,
+          "displacement": 0.16025879747632973
+        },
+        {
+          "scene": "sand",
+          "steps": 500,
+          "reward": -265.7328656816523,
+          "displacement": 0.3997041539343908
+        }
+      ],
+      "total_steps": 2000,
+      "video_path": "results\\videos\\sensorimotor_esn_20261229T193718Z\\ant\\ant_behaviour_switch_sensorimotor_esn.mp4"
+    }
+  ]
+}
