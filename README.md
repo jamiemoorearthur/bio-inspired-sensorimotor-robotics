@@ -147,7 +147,7 @@ The immediate research task is to establish and assess rhythmic gait generation 
 
 | Deadline | Milestone | Main activities and deliverables | Status |
 |---|---|---|---|
-| **By 31 December 2026** | **CPG gait implementation and custom simulation framework** | Implement and simulate gait patterns through three CPG configurations; apply an energy-penalised objective; inspect gait generation and simulation behaviour; establish reproducible experiments and metrics. Use these CPG trials as the foundation before training the ESN. | **In progress** |
+| **By 31 December 2026** | **CPG gait implementation and custom simulation framework** | Implement and simulate gait patterns through three CPG configurations; apply an energy-penalised objective; inspect gait generation and simulation behaviour; establish reproducible experiments and metrics. Use these CPG trials as the foundation before training the ESN. | **Done** |
 | **January 2027** | **ESN training, state-of-the-art review and paper development** | Train and evaluate the ESN using the established CPG/gait workflow; develop the SOTA review on CPGs, reservoir computing/ESNs, energy-aware locomotion and sensorimotor feedback; draft the IROS paper with methodology, framework, experimental design and results available to date. | Planned |
 | **February–March 2027** | **Experimental evaluation and IROS 2027 submission** | Complete trained-ESN integration and comparative experiments; analyse locomotion performance, energy/control effort, stability and repeatability; finalise figures, discussion, limitations and references; submit the conference paper by the March deadline. | Planned |
 
