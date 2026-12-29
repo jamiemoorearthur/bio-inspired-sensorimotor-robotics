@@ -1,0 +1,104 @@
+[
+  {
+    "robot": "ant",
+    "method": "Shared-gait energy/straightness",
+    "terrain": "uneven",
+    "video": "c:\\Users\\jamie\\OneDrive\\Desktop\\Masters project\\bio-inspired-sensorimotor-robotics\\results\\videos\\validated_gaits\\ant_shared-gait_uneven.mp4",
+    "displacement": -0.10734536642089185,
+    "energy": 40.79795085606317
+  },
+  {
+    "robot": "ant",
+    "method": "Shared-gait energy/straightness",
+    "terrain": "water",
+    "video": "c:\\Users\\jamie\\OneDrive\\Desktop\\Masters project\\bio-inspired-sensorimotor-robotics\\results\\videos\\validated_gaits\\ant_shared-gait_water.mp4",
+    "displacement": -0.20992732164518244,
+    "energy": 150.7550723813335
+  },
+  {
+    "robot": "ant",
+    "method": "Shared-gait energy/straightness",
+    "terrain": "sand",
+    "video": "c:\\Users\\jamie\\OneDrive\\Desktop\\Masters project\\bio-inspired-sensorimotor-robotics\\results\\videos\\validated_gaits\\ant_shared-gait_sand.mp4",
+    "displacement": -2.0335547343040057,
+    "energy": 14.533016441846819
+  },
+  {
+    "robot": "ant",
+    "method": "PEgrad",
+    "terrain": "uneven",
+    "video": "c:\\Users\\jamie\\OneDrive\\Desktop\\Masters project\\bio-inspired-sensorimotor-robotics\\results\\videos\\validated_gaits\\ant_pegrad_uneven.mp4",
+    "displacement": 0.7773572156284847,
+    "energy": 8.682686172590127
+  },
+  {
+    "robot": "ant",
+    "method": "PEgrad",
+    "terrain": "water",
+    "video": "c:\\Users\\jamie\\OneDrive\\Desktop\\Masters project\\bio-inspired-sensorimotor-robotics\\results\\videos\\validated_gaits\\ant_pegrad_water.mp4",
+    "displacement": -0.6434043636825024,
+    "energy": 8.682686172590127
+  },
+  {
+    "robot": "ant",
+    "method": "PEgrad",
+    "terrain": "sand",
+    "video": "c:\\Users\\jamie\\OneDrive\\Desktop\\Masters project\\bio-inspired-sensorimotor-robotics\\results\\videos\\validated_gaits\\ant_pegrad_sand.mp4",
+    "displacement": 1.3540612913009644,
+    "energy": 8.682686172590127
+  },
+  {
+    "robot": "swimmer",
+    "method": "Shared-gait energy/straightness",
+    "terrain": "uneven",
+    "video": "c:\\Users\\jamie\\OneDrive\\Desktop\\Masters project\\bio-inspired-sensorimotor-robotics\\results\\videos\\validated_gaits\\swimmer_shared-gait_uneven.mp4",
+    "displacement": 1.7225004216706308,
+    "energy": 110.81708252210684
+  },
+  {
+    "robot": "swimmer",
+    "method": "Shared-gait energy/straightness",
+    "terrain": "water",
+    "video": "c:\\Users\\jamie\\OneDrive\\Desktop\\Masters project\\bio-inspired-sensorimotor-robotics\\results\\videos\\validated_gaits\\swimmer_shared-gait_water.mp4",
+    "displacement": 1.6888108577526877,
+    "energy": 110.81708252210684
+  },
+  {
+    "robot": "swimmer",
+    "method": "Shared-gait energy/straightness",
+    "terrain": "sand",
+    "video": "c:\\Users\\jamie\\OneDrive\\Desktop\\Masters project\\bio-inspired-sensorimotor-robotics\\results\\videos\\validated_gaits\\swimmer_shared-gait_sand.mp4",
+    "displacement": 1.6494712984554674,
+    "energy": 110.81708252210684
+  },
+  {
+    "robot": "swimmer",
+    "method": "PEgrad",
+    "terrain": "uneven",
+    "video": "c:\\Users\\jamie\\OneDrive\\Desktop\\Masters project\\bio-inspired-sensorimotor-robotics\\results\\videos\\validated_gaits\\swimmer_pegrad_uneven.mp4",
+    "displacement": 0.714313783634606,
+    "energy": 1.1486031916960429
+  },
+  {
+    "robot": "swimmer",
+    "method": "PEgrad",
+    "terrain": "water",
+    "video": "c:\\Users\\jamie\\OneDrive\\Desktop\\Masters project\\bio-inspired-sensorimotor-robotics\\results\\videos\\validated_gaits\\swimmer_pegrad_water.mp4",
+    "displacement": 0.559726226275388,
+    "energy": 1.1486031916960429
+  },
+  {
+    "robot": "swimmer",
+    "method": "PEgrad",
+    "terrain": "sand",
+    "video": "c:\\Users\\jamie\\OneDrive\\Desktop\\Masters project\\bio-inspired-sensorimotor-robotics\\results\\videos\\validated_gaits\\swimmer_pegrad_sand.mp4",
+    "displacement": 0.43421012115630575,
+    "energy": 1.1486031916960429
+  },
+  {
+    "robot": "ant",
+    "method": "Behaviour switch: Shared gait -> PEgrad",
+    "terrain": "uneven",
+    "video": "c:\\Users\\jamie\\OneDrive\\Desktop\\Masters project\\bio-inspired-sensorimotor-robotics\\results\\videos\\validated_gaits\\ant_behaviour_switch_shared_to_pegrad_uneven.mp4"
+  }
+]
