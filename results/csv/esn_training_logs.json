@@ -1,0 +1,151 @@
+{
+  "objective": "self_driven_sensorimotor_esn",
+  "paper_reference": "Patane et al. 2021 Front. Neurorobotics 10.3389/fnbot.2021.655330",
+  "reservoir_size": 100,
+  "spectral_radius": 0.95,
+  "leak_rate": 0.3,
+  "memory_rate": 0.5,
+  "washout_steps": 100,
+  "readout": "linear",
+  "input_sparsity": 0.2,
+  "network_sparsity": 0.5,
+  "noise_bias": 0.001,
+  "population": 12,
+  "generations": 8,
+  "elite_count": 3,
+  "seed": 42,
+  "robots": {
+    "ant": {
+      "robot": "ant",
+      "reservoir_size": 100,
+      "total_evals": 96,
+      "best_score": 2075.0378098125866,
+      "best_displacement": 2.5708068198782765,
+      "mean_sq_action": 0.2124686947464943,
+      "generation_log": [
+        {
+          "generation": 1,
+          "best_score": 1007.6154490725598,
+          "best_displace": 1.2362644730491503,
+          "tracker_displace": 1.2362644730491503,
+          "mean_std": 0.2625000476837158
+        },
+        {
+          "generation": 2,
+          "best_score": 2067.41643953179,
+          "best_displace": 1.2931926976419372,
+          "tracker_displace": 1.2931926976419372,
+          "mean_std": 0.19687500596046448
+        },
+        {
+          "generation": 3,
+          "best_score": 908.1701077770114,
+          "best_displace": 0.7787412424470624,
+          "tracker_displace": 1.2931926976419372,
+          "mean_std": 0.14765623211860657
+        },
+        {
+          "generation": 4,
+          "best_score": 180.4129320856771,
+          "best_displace": 0.6069821216512331,
+          "tracker_displace": 1.2931926976419372,
+          "mean_std": 0.11074220389127731
+        },
+        {
+          "generation": 5,
+          "best_score": -79.65757873726058,
+          "best_displace": -0.1752652930943096,
+          "tracker_displace": 1.2931926976419372,
+          "mean_std": 0.08305662870407104
+        },
+        {
+          "generation": 6,
+          "best_score": 2075.0378098125866,
+          "best_displace": 2.5708068198782765,
+          "tracker_displace": 2.5708068198782765,
+          "mean_std": 0.06229247525334358
+        },
+        {
+          "generation": 7,
+          "best_score": 1471.720949377926,
+          "best_displace": 1.3034878218802826,
+          "tracker_displace": 2.5708068198782765,
+          "mean_std": 0.04671936109662056
+        },
+        {
+          "generation": 8,
+          "best_score": 1556.1918795781298,
+          "best_displace": 1.3203240773108216,
+          "tracker_displace": 2.5708068198782765,
+          "mean_std": 0.0350395143032074
+        }
+      ]
+    },
+    "swimmer": {
+      "robot": "swimmer",
+      "reservoir_size": 100,
+      "total_evals": 96,
+      "best_score": 9832.792425842394,
+      "best_displacement": 3.7807237755671617,
+      "mean_sq_action": 0.7922082577677793,
+      "generation_log": [
+        {
+          "generation": 1,
+          "best_score": 7199.108995340849,
+          "best_displace": 2.5465546778865895,
+          "tracker_displace": 2.5465546778865895,
+          "mean_std": 0.2625000476837158
+        },
+        {
+          "generation": 2,
+          "best_score": 7677.690111786163,
+          "best_displace": 3.292199785090604,
+          "tracker_displace": 3.292199785090604,
+          "mean_std": 0.19687500596046448
+        },
+        {
+          "generation": 3,
+          "best_score": 7826.741268330537,
+          "best_displace": 3.63436673098298,
+          "tracker_displace": 3.63436673098298,
+          "mean_std": 0.14765623211860657
+        },
+        {
+          "generation": 4,
+          "best_score": 8502.93926481316,
+          "best_displace": 4.064490547343714,
+          "tracker_displace": 4.064490547343714,
+          "mean_std": 0.11074220389127731
+        },
+        {
+          "generation": 5,
+          "best_score": 9673.454691011293,
+          "best_displace": 3.5968123637664418,
+          "tracker_displace": 3.5968123637664418,
+          "mean_std": 0.08305662870407104
+        },
+        {
+          "generation": 6,
+          "best_score": 9832.792425842394,
+          "best_displace": 3.7807237755671617,
+          "tracker_displace": 3.7807237755671617,
+          "mean_std": 0.06229247525334358
+        },
+        {
+          "generation": 7,
+          "best_score": 9169.948575698405,
+          "best_displace": 3.6457885191062798,
+          "tracker_displace": 3.7807237755671617,
+          "mean_std": 0.04671936109662056
+        },
+        {
+          "generation": 8,
+          "best_score": 8905.744317293831,
+          "best_displace": 3.45971314708278,
+          "tracker_displace": 3.7807237755671617,
+          "mean_std": 0.0350395143032074
+        }
+      ]
+    }
+  }
+}
